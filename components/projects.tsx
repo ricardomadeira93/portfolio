@@ -25,10 +25,10 @@ const translations = {
     "pt-PT": "Mais projetos sob consulta",
     es: "Más proyectos bajo consulta",
   },
-  context: {
-    en: "Context",
-    "pt-PT": "Contexto",
-    es: "Contexto",
+  details: {
+    en: "More detail",
+    "pt-PT": "Mais detalhe",
+    es: "Más detalle",
   },
   caseStudy: {
     en: "Read the case study",
@@ -471,7 +471,6 @@ const highlights: Record<SiteLanguage, Record<string, string[]>> = {
   en: {
     "GIS Project": [
       "React geoportal on GeoServer WMS and layer groups",
-      "Layer order read from WMS GetCapabilities, not re-sorted in the client",
       "PostGIS and SQL Server behind a .NET 10 API, GeoMedia data migrated",
       "Vitest, Playwright and xUnit, CI on Azure DevOps",
     ],
@@ -499,7 +498,6 @@ const highlights: Record<SiteLanguage, Record<string, string[]>> = {
   "pt-PT": {
     "Projeto GIS": [
       "Geoportal em React sobre WMS e grupos de camadas do GeoServer",
-      "Ordem das camadas lida do GetCapabilities do WMS, sem reordenar no cliente",
       "PostGIS e SQL Server atrás de uma API .NET 10, dados do GeoMedia migrados",
       "Vitest, Playwright e xUnit, CI no Azure DevOps",
     ],
@@ -527,7 +525,6 @@ const highlights: Record<SiteLanguage, Record<string, string[]>> = {
   es: {
     "Proyecto GIS": [
       "Geoportal en React sobre WMS y grupos de capas de GeoServer",
-      "Orden de las capas leído del GetCapabilities del WMS, sin reordenar en el cliente",
       "PostGIS y SQL Server detrás de una API .NET 10, datos de GeoMedia migrados",
       "Vitest, Playwright y xUnit, CI en Azure DevOps",
     ],
@@ -554,15 +551,8 @@ const highlights: Record<SiteLanguage, Record<string, string[]>> = {
   },
 }
 
-// Column spans on the 12-column desktop grid. Alternating widths, with the
-// second card dropped lower so the rows do not line up.
-const layout = [
-  "lg:col-span-7",
-  "lg:col-span-5 lg:mt-24",
-  "lg:col-span-5",
-  "lg:col-span-7",
-  "lg:col-span-8 lg:col-start-3",
-]
+// The current role spans the full width; the other four sit in a 2x2 grid.
+const layout = ["lg:col-span-2"]
 
 export function Projects() {
   const { language } = useLanguage()
@@ -581,21 +571,13 @@ export function Projects() {
         <div className="mt-4 h-px w-24 bg-accent" />
       </div>
 
-      <div className="grid grid-cols-1 items-start gap-8 lg:grid-cols-12">
+      <div className="grid grid-cols-1 items-start gap-8 lg:grid-cols-2">
         {list.map((project, index) => (
-          <div key={project.title} className={layout[index] ?? "lg:col-span-6"}>
+          <div key={project.title} className={layout[index]}>
             <SystemModule
               {...project}
-              meta={undefined}
               highlights={highlights[language][project.title]}
-              details={
-                project.meta
-                  ? [
-                      { label: t.context[language], value: project.meta },
-                      ...project.details,
-                    ]
-                  : project.details
-              }
+              detailsLabel={t.details[language]}
               ctaLabel={t.viewProject[language]}
               caseLabel={t.caseStudy[language]}
             />

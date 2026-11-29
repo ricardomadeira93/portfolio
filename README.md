@@ -4,10 +4,10 @@ The source of my portfolio, [ricardomadeira.dev](https://www.ricardomadeira.dev/
 
 ## What is on the page
 
-- **Header.** Stays at the top while scrolling, with links to the projects and contact sections, a language select and the theme toggle.
-- **Hero.** Role, a short summary and three columns: domains, employers and stack.
-- **Projects.** Five cards with the key points first, then the technology and a detail list: a geospatial portal for the public administration, Aorus Tale, STARK, Draft and CoderStein Events. Cards link to a live site where one is public.
-- **RAG pipeline demo.** An animated walkthrough of query, retrieval, context and generation. It is a simulation: the retrieved passages, scores and timings are prepared data, not a live retrieval system.
+- **Header.** Stays at the top while scrolling, with the name, links to the projects, the case study and the contact section, a language select and the theme toggle.
+- **Hero.** Name, role, a short summary, contact links and three groups: domains, employers and stack.
+- **Projects.** Five cards with the key points first and the full detail list behind a "More detail" toggle: a geospatial portal for the public administration, Aorus Tale, STARK, Draft and CoderStein Events. Cards link to a live site where one is public.
+- **Case study.** `/case-studies/payment-retries`: a payment webhook bug, its cause and the fix, with a before and after flow.
 - **Contact.** Links to GitHub, LinkedIn and email.
 
 ## How it is built
@@ -15,7 +15,7 @@ The source of my portfolio, [ricardomadeira.dev](https://www.ricardomadeira.dev/
 - **Next.js 16** (App Router), **React 19**, **TypeScript** and **Tailwind CSS 4**. The animations are plain CSS.
 - **Languages.** English, Portuguese (Portugal) and Spanish, chosen with a select. The choice is remembered in the browser and defaults to the browser language.
 - **Theme.** Light and dark through `next-themes`. Switching runs a short wipe from the right edge, built on the View Transitions API (`lib/theme-transition.ts`). It falls back to an instant switch without that API or when the visitor prefers reduced motion.
-- **Findability.** `robots.txt`, `sitemap.xml`, an `llms.txt` summary, Person structured data (JSON-LD), a canonical URL and Open Graph tags.
+- **Findability.** `robots.txt`, `sitemap.xml`, an `llms.txt` summary, Person structured data (JSON-LD), a canonical URL, Open Graph tags and a generated share image (`app/opengraph-image.tsx`).
 - **Analytics.** Vercel Analytics in production only.
 
 ## Running it
@@ -34,4 +34,3 @@ Pushes to `main` deploy on Vercel to https://www.ricardomadeira.dev/.
 ## Known limits
 
 - The language is set in the browser, not in the URL, so only one language version is indexable by search engines.
-- The RAG demo is simulated, as described above.

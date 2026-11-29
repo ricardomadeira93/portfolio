@@ -2,16 +2,8 @@
 
 import { useEffect, useRef, useState } from "react"
 import { cn } from "@/lib/utils"
+import { contactLinks as links } from "@/lib/contact"
 import { useLanguage } from "./language-provider"
-
-const links = [
-  { label: "GitHub", href: "https://github.com/ricardomadeira93/" },
-  {
-    label: "LinkedIn",
-    href: "https://www.linkedin.com/in/ricardo-madeira-8ab393280/",
-  },
-  { label: "Email", href: "mailto:madeiragpersonal@gmail.com" },
-]
 
 const translations = {
   title: {

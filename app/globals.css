@@ -47,7 +47,7 @@
 .dark {
   /* Dark Mode - Layered, not pure black */
   --background: oklch(0.14 0.012 250);
-  --foreground: oklch(0.80 0.008 250);
+  --foreground: oklch(0.90 0.008 250);
   --surface: oklch(0.17 0.012 250);
   --surface-elevated: oklch(0.20 0.012 250);
   --card: oklch(0.17 0.012 250);
@@ -59,7 +59,7 @@
   --secondary: oklch(0.22 0.012 250);
   --secondary-foreground: oklch(0.75 0.008 250);
   --muted: oklch(0.22 0.012 250);
-  --muted-foreground: oklch(0.50 0.012 250);
+  --muted-foreground: oklch(0.70 0.012 250);
   /* Blue Accent - brighter for dark mode */
   --accent: oklch(0.60 0.18 250);
   --accent-foreground: oklch(0.14 0.012 250);
@@ -147,15 +147,6 @@
   }
 }
 
-@keyframes mask-reveal-vertical {
-  from {
-    clip-path: inset(100% 0 0 0);
-  }
-  to {
-    clip-path: inset(0 0 0 0);
-  }
-}
-
 @keyframes offset-slide {
   from {
     transform: translateX(-20px);
@@ -167,72 +158,12 @@
   }
 }
 
-@keyframes pulse-line {
-  0%, 100% {
-    opacity: 0.3;
-  }
-  50% {
-    opacity: 1;
-  }
-}
-
-@keyframes typing-cursor {
-  0%, 100% {
-    opacity: 1;
-  }
-  50% {
-    opacity: 0;
-  }
-}
-
-@keyframes border-draw {
-  from {
-    stroke-dashoffset: 100%;
-  }
-  to {
-    stroke-dashoffset: 0%;
-  }
-}
-
-@keyframes scan-line {
-  0% {
-    transform: translateY(-100%);
-    opacity: 0;
-  }
-  10% {
-    opacity: 1;
-  }
-  90% {
-    opacity: 1;
-  }
-  100% {
-    transform: translateY(100%);
-    opacity: 0;
-  }
-}
-
 .animate-mask-reveal {
   animation: mask-reveal 0.8s cubic-bezier(0.16, 1, 0.3, 1) forwards;
 }
 
-.animate-mask-reveal-vertical {
-  animation: mask-reveal-vertical 0.6s cubic-bezier(0.16, 1, 0.3, 1) forwards;
-}
-
 .animate-offset-slide {
   animation: offset-slide 0.5s cubic-bezier(0.16, 1, 0.3, 1) forwards;
-}
-
-.animate-pulse-line {
-  animation: pulse-line 2s ease-in-out infinite;
-}
-
-.animate-typing-cursor {
-  animation: typing-cursor 1s steps(1) infinite;
-}
-
-.animate-scan-line {
-  animation: scan-line 2s ease-in-out infinite;
 }
 
 /* Stagger delays for sequential animations */

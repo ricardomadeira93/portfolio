@@ -15,6 +15,7 @@ interface SystemModuleProps {
   caseHref?: string
   caseLabel?: string
   ctaLabel?: string
+  detailsLabel?: string
   details?: {
     label: string
     value: string
@@ -25,6 +26,7 @@ interface SystemModuleProps {
 export function SystemModule({
   title,
   subtitle,
+  meta,
   highlights,
   tags,
   description,
@@ -32,6 +34,7 @@ export function SystemModule({
   caseHref,
   caseLabel = "Read the case study",
   ctaLabel = "View project",
+  detailsLabel = "More detail",
   details,
   className,
 }: SystemModuleProps) {
@@ -102,6 +105,16 @@ export function SystemModule({
               {subtitle}
             </p>
           )}
+          {meta && (
+            <p
+              className={cn(
+                "mt-3 font-mono text-xs text-muted-foreground",
+                isVisible ? "animate-offset-slide delay-200" : "opacity-0"
+              )}
+            >
+              {meta}
+            </p>
+          )}
         </div>
         <span
           aria-hidden="true"
@@ -160,24 +173,33 @@ export function SystemModule({
           {description}
         </p>
 
-        {details && (
-          <dl
+        {details && details.length > 0 && (
+          <details
             className={cn(
-              "mt-6 grid grid-cols-1 gap-x-6 gap-y-4 border-t border-border pt-6 sm:grid-cols-2",
+              "group/details mt-6 border-t border-border pt-4",
               isVisible ? "animate-offset-slide delay-400" : "opacity-0"
             )}
           >
-            {details.map((detail) => (
-              <div key={detail.label}>
-                <dt className="mb-1 text-sm font-medium text-foreground">
-                  {detail.label}
-                </dt>
-                <dd className="text-sm leading-relaxed text-muted-foreground">
-                  {detail.value}
-                </dd>
-              </div>
-            ))}
-          </dl>
+            <summary className="flex cursor-pointer list-none items-center justify-between gap-4 py-1 text-sm font-medium text-foreground transition-colors duration-300 hover:text-accent [&::-webkit-details-marker]:hidden">
+              <span>{detailsLabel}</span>
+              <span
+                aria-hidden="true"
+                className="font-mono text-base leading-none transition-transform duration-300 group-open/details:rotate-45"
+              >
+                +
+              </span>
+            </summary>
+            <dl className="mt-4 grid grid-cols-1 gap-x-6 gap-y-4 sm:grid-cols-2">
+              {details.map((detail) => (
+                <div key={detail.label}>
+                  <dt className="mb-1 text-sm font-medium text-foreground">{detail.label}</dt>
+                  <dd className="text-sm leading-relaxed text-muted-foreground">
+                    {detail.value}
+                  </dd>
+                </div>
+              ))}
+            </dl>
+          </details>
         )}
 
         {(url || caseHref) && (

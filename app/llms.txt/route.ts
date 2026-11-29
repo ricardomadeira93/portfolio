@@ -13,6 +13,7 @@ const body = `# Ricardo Madeira
 
 ## Projects
 
+- Aorus Tale, since May 2026: website and operations system for an online game. Next.js, TypeScript, Supabase, Mercado Pago payments with signature-checked webhooks, LiveKit voice rooms, and a signed service in front of the game's SQL Server databases. https://www.aorustale.com/
 - STARK: local document assistant with hybrid retrieval (semantic search, BM25, cross-encoder reranking). https://stark-snowy.vercel.app/
 - Draft: RFP and security questionnaire automation with LangChain and Pinecone. https://draft-pink.vercel.app
 

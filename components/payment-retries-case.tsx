@@ -15,6 +15,7 @@ type Copy = {
   wrong: Block
   cause: Block
   fix: { title: string; items: string[] }
+  flow: { before: string; after: string; beforeSteps: string[]; afterSteps: string[] }
   safe: Block
   tests: Block
 }
@@ -55,6 +56,22 @@ const content: Record<SiteLanguage, Copy> = {
         "An approved payment is authoritative. Fulfilment can reopen and deliver a cancelled order, but never a refunded one. That case raises a staff alert instead of delivering again.",
         "A reopened order is delivered and flagged to staff, so a deliberate cancel or a fraud hold is not overridden unnoticed.",
         "The admin Sync action can recover a cancelled order, which is how the two orders already affected were delivered.",
+      ],
+    },
+    flow: {
+      before: "Before",
+      after: "After",
+      beforeSteps: [
+        "Attempt 1 is declined",
+        "Order cancelled",
+        "Attempt 2 is approved",
+        "Fulfilment refuses: paid, nothing delivered",
+      ],
+      afterSteps: [
+        "Attempt 1 is declined",
+        "Order stays open",
+        "Attempt 2 is approved",
+        "Order marked paid and delivered",
       ],
     },
     safe: {
@@ -106,6 +123,22 @@ const content: Record<SiteLanguage, Copy> = {
         "A ação Sync do painel de administração consegue recuperar uma encomenda cancelada, e foi assim que as duas encomendas já afetadas foram entregues.",
       ],
     },
+    flow: {
+      before: "Antes",
+      after: "Depois",
+      beforeSteps: [
+        "Tentativa 1 recusada",
+        "Encomenda cancelada",
+        "Tentativa 2 aprovada",
+        "O cumprimento recusa: pago, nada entregue",
+      ],
+      afterSteps: [
+        "Tentativa 1 recusada",
+        "A encomenda continua aberta",
+        "Tentativa 2 aprovada",
+        "Encomenda marcada como paga e entregue",
+      ],
+    },
     safe: {
       title: "Porque é seguro correr duas vezes",
       body: [
@@ -154,6 +187,22 @@ const content: Record<SiteLanguage, Copy> = {
         "La acción Sync del panel de administración puede recuperar un pedido cancelado, y así se entregaron los dos pedidos que ya estaban afectados.",
       ],
     },
+    flow: {
+      before: "Antes",
+      after: "Después",
+      beforeSteps: [
+        "Intento 1 rechazado",
+        "Pedido cancelado",
+        "Intento 2 aprobado",
+        "El cumplimiento se niega: pagado, nada entregado",
+      ],
+      afterSteps: [
+        "Intento 1 rechazado",
+        "El pedido sigue abierto",
+        "Intento 2 aprobado",
+        "Pedido marcado como pagado y entregado",
+      ],
+    },
     safe: {
       title: "Por qué es seguro ejecutarlo dos veces",
       body: [
@@ -175,6 +224,39 @@ function Section({ title, children }: { title: string; children: ReactNode }) {
       <h2 className="text-xl font-medium tracking-tight">{title}</h2>
       <div className="mt-4 space-y-4 text-base leading-relaxed text-foreground">{children}</div>
     </section>
+  )
+}
+
+function Flow({ label, steps, ok }: { label: string; steps: string[]; ok: boolean }) {
+  return (
+    <div>
+      <div className="mb-3 font-mono text-xs uppercase tracking-widest text-muted-foreground">
+        {label}
+      </div>
+      <ol className="grid grid-cols-1 gap-2 sm:grid-cols-4">
+        {steps.map((step, i) => {
+          const last = i === steps.length - 1
+          return (
+            <li
+              key={step}
+              className={
+                "relative border px-3 py-3 text-sm leading-snug " +
+                (last
+                  ? ok
+                    ? "border-accent bg-surface text-foreground"
+                    : "border-destructive bg-surface text-foreground"
+                  : "border-border bg-surface text-muted-foreground")
+              }
+            >
+              <span className="mb-1 block font-mono text-xs text-muted-foreground">
+                {String(i + 1).padStart(2, "0")}
+              </span>
+              {step}
+            </li>
+          )
+        })}
+      </ol>
+    </div>
   )
 }
 
@@ -228,6 +310,10 @@ export function PaymentRetriesCase() {
                 </li>
               ))}
             </ul>
+            <figure className="!mt-8 space-y-6 border-t border-border pt-8">
+              <Flow label={t.flow.before} steps={t.flow.beforeSteps} ok={false} />
+              <Flow label={t.flow.after} steps={t.flow.afterSteps} ok />
+            </figure>
           </Section>
 
           <Section title={t.safe.title}>
