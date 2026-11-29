@@ -1,93 +1,34 @@
 "use client"
 
-import {
-  createContext,
-  useContext,
-  useEffect,
-  useMemo,
-  useState,
-  type ReactNode,
-} from "react"
+import { createContext, useContext, useMemo, type ReactNode } from "react"
+import { languages, localePath, type SiteLanguage } from "@/lib/site"
 
-export const languages = ["en", "pt-PT", "es"] as const
-
-export type SiteLanguage = (typeof languages)[number]
+export { languages, type SiteLanguage }
 
 interface LanguageContextValue {
   language: SiteLanguage
-  setLanguage: (language: SiteLanguage) => void
+  // Turns a language-neutral path such as "/projects/stark" into the URL for
+  // the current language.
+  href: (path: string) => string
 }
-
-const STORAGE_KEY = "site-language"
 
 const LanguageContext = createContext<LanguageContextValue | null>(null)
 
-function isSiteLanguage(value: string): value is SiteLanguage {
-  return languages.includes(value as SiteLanguage)
-}
-
-function detectPreferredLanguage(): SiteLanguage {
-  if (typeof window === "undefined") {
-    return "en"
-  }
-
-  const browserLocales = [...(window.navigator.languages ?? []), window.navigator.language]
-
-  for (const locale of browserLocales) {
-    if (!locale) {
-      continue
-    }
-
-    const normalizedLocale = locale.toLowerCase()
-
-    if (normalizedLocale.startsWith("pt")) {
-      return "pt-PT"
-    }
-
-    if (normalizedLocale.startsWith("es")) {
-      return "es"
-    }
-
-    if (normalizedLocale.startsWith("en")) {
-      return "en"
-    }
-  }
-
-  return "en"
-}
-
-export function LanguageProvider({ children }: { children: ReactNode }) {
-  const [language, setLanguage] = useState<SiteLanguage>("en")
-
-  useEffect(() => {
-    const storedLanguage = window.localStorage.getItem(STORAGE_KEY)
-
-    if (storedLanguage && isSiteLanguage(storedLanguage)) {
-      setLanguage(storedLanguage)
-      return
-    }
-
-    setLanguage(detectPreferredLanguage())
-  }, [])
-
-  useEffect(() => {
-    window.localStorage.setItem(STORAGE_KEY, language)
-    document.documentElement.lang = language
-  }, [language])
-
+// The language comes from the URL, so it is the same on the server and in the
+// browser and each language has its own indexable address.
+export function LanguageProvider({
+  language = "en",
+  children,
+}: {
+  language?: SiteLanguage
+  children: ReactNode
+}) {
   const value = useMemo(
-    () => ({
-      language,
-      setLanguage,
-    }),
+    () => ({ language, href: (path: string) => localePath(language, path) }),
     [language]
   )
 
-  return (
-    <LanguageContext.Provider value={value}>
-      {children}
-    </LanguageContext.Provider>
-  )
+  return <LanguageContext.Provider value={value}>{children}</LanguageContext.Provider>
 }
 
 export function useLanguage() {

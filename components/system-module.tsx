@@ -14,6 +14,7 @@ interface SystemModuleProps {
   description: string
   url?: string
   image?: string
+  pageHref?: string
   caseHref?: string
   caseLabel?: string
   ctaLabel?: string
@@ -34,6 +35,7 @@ export function SystemModule({
   description,
   url,
   image,
+  pageHref,
   caseHref,
   caseLabel = "Read the case study",
   ctaLabel = "View project",
@@ -96,7 +98,13 @@ export function SystemModule({
             )}
             style={{ clipPath: isVisible ? undefined : "inset(0 100% 0 0)" }}
           >
-            {title}
+            {pageHref ? (
+              <Link href={pageHref} className="transition-colors duration-300 hover:text-accent">
+                {title}
+              </Link>
+            ) : (
+              title
+            )}
           </h3>
           {subtitle && (
             <p

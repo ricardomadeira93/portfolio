@@ -1,5 +1,7 @@
 "use client"
 
+import { usePathname } from "next/navigation"
+import { localePath, stripLocale } from "@/lib/site"
 import { languages, useLanguage, type SiteLanguage } from "./language-provider"
 
 const languageNames: Record<SiteLanguage, string> = {
@@ -15,16 +17,22 @@ const labels: Record<SiteLanguage, string> = {
 }
 
 // A native select: the full language names are readable, the control is one
-// target instead of three, and phones open their own picker.
+// target instead of three, and phones open their own picker. Choosing a
+// language goes to the same page at that language's URL.
 export function LanguageSwitcher() {
-  const { language, setLanguage } = useLanguage()
+  const { language } = useLanguage()
+  const pathname = usePathname()
+
+  const change = (next: SiteLanguage) => {
+    window.location.assign(localePath(next, stripLocale(pathname)) + window.location.hash)
+  }
 
   return (
     <label className="relative inline-flex h-8 items-center">
       <span className="sr-only">{labels[language]}</span>
       <select
         value={language}
-        onChange={(event) => setLanguage(event.target.value as SiteLanguage)}
+        onChange={(event) => change(event.target.value as SiteLanguage)}
         className="h-8 cursor-pointer appearance-none border border-border bg-surface pl-3 pr-8 font-mono text-xs text-foreground transition-colors duration-300 hover:border-accent/50 focus-visible:border-accent focus-visible:outline-none"
       >
         {languages.map((item) => (

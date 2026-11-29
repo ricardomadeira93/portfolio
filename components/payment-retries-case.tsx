@@ -261,7 +261,7 @@ function Flow({ label, steps, ok }: { label: string; steps: string[]; ok: boolea
 }
 
 export function PaymentRetriesCase() {
-  const { language } = useLanguage()
+  const { language, href } = useLanguage()
   const t = content[language]
 
   return (
@@ -270,7 +270,7 @@ export function PaymentRetriesCase() {
       <main>
         <article className="mx-auto max-w-2xl px-4 py-14 sm:px-6 md:py-20">
           <Link
-            href="/#projects"
+            href={href("/#projects")}
             className="text-sm text-muted-foreground transition-colors duration-300 hover:text-foreground"
           >
             ← {t.back}

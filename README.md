@@ -1,6 +1,6 @@
 # ricardomadeira.dev
 
-The source of my portfolio, [ricardomadeira.dev](https://www.ricardomadeira.dev/). It is a single page in English, Portuguese and Spanish that shows what I build and where I have worked.
+The source of my portfolio, [ricardomadeira.dev](https://www.ricardomadeira.dev/). It shows what I build and where I have worked, in English, Portuguese and Spanish.
 
 ## What is on the page
 
@@ -13,9 +13,10 @@ The source of my portfolio, [ricardomadeira.dev](https://www.ricardomadeira.dev/
 ## How it is built
 
 - **Next.js 16** (App Router), **React 19**, **TypeScript** and **Tailwind CSS 4**. The animations are plain CSS.
-- **Languages.** English, Portuguese (Portugal) and Spanish, chosen with a select. The choice is remembered in the browser and defaults to the browser language.
+- **Languages.** English at `/`, Portuguese (Portugal) at `/pt` and Spanish at `/es`. The select in the header goes to the same page in the chosen language. Pages are defined once in `lib/pages.tsx` and mounted by `app/(en)` and `app/[lang]`.
+- **Project pages.** Each project has its own page at `/projects/<slug>` (and `/pt/...`, `/es/...`), built from `lib/projects.ts`.
 - **Theme.** Light and dark through `next-themes`. Switching runs a short wipe from the right edge, built on the View Transitions API (`lib/theme-transition.ts`). It falls back to an instant switch without that API or when the visitor prefers reduced motion.
-- **Findability.** `robots.txt`, `sitemap.xml`, an `llms.txt` summary, Person structured data (JSON-LD), a canonical URL, Open Graph tags and a generated share image (`app/opengraph-image.tsx`).
+- **Findability.** `robots.txt`, a `sitemap.xml` with every page in every language, an `llms.txt` summary, structured data (JSON-LD: ProfilePage, CreativeWork per project, TechArticle for the case study), canonical and hreflang links, Open Graph tags and a generated share image (`app/opengraph-image.tsx`).
 - **Analytics.** Vercel Analytics in production only.
 
 ## Running it
@@ -30,7 +31,3 @@ Then open http://localhost:3000. `pnpm build` makes a production build and `pnpm
 ## Deployment
 
 Pushes to `main` deploy on Vercel to https://www.ricardomadeira.dev/.
-
-## Known limits
-
-- The language is set in the browser, not in the URL, so only one language version is indexable by search engines.
