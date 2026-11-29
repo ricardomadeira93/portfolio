@@ -16,9 +16,9 @@ export const hero = {
   employers: ["Winning", "Betacode", "CoderStein"],
   domainsLabel: "Domains",
   domains: [
-    { label: "RAG and LLM features", project: "STARK", href: "#project-stark", glyph: "pipeline" },
-    { label: "Geospatial portals (GIS)", project: "GIS Project", href: "#project-gis", glyph: "layers" },
-    { label: "Payments and back offices", project: "Aorus Tale", href: "#project-aorus-tale", glyph: "flow" },
+    { label: "RAG and LLM features", project: "STARK", href: "#project-stark", layer: "pipeline" },
+    { label: "Geospatial portals (GIS)", project: "GIS Project", href: "#project-gis", layer: "map" },
+    { label: "Payments and back offices", project: "Aorus Tale", href: "#project-aorus-tale", layer: "flow" },
   ],
   stackLabel: "Stack",
   stack: [
@@ -28,7 +28,12 @@ export const hero = {
   ],
 } as const
 
-export type VisualKind = "layers" | "flow" | "pipeline"
+export type VisualKind = "layers" | "flow" | "pipeline" | "draft" | "events"
+
+export interface ProtoStep {
+  group?: string
+  text: string
+}
 
 export interface ProtoProject {
   id: string
@@ -44,6 +49,12 @@ export interface ProtoProject {
   description: string
   stats?: { value: number; label: string }[]
   details: { label: string; value: string }[]
+  // Screenshots of the live site, in public/projects. Unaltered 1600x1000
+  // captures; labels and alt text only say what is on screen.
+  shots?: { src: string; label: string; alt: string }[]
+  // Diagram states, in scroll order. Text is taken from the project copy and,
+  // for Aorus Tale, from the flow in components/payment-retries-case.tsx.
+  steps: ProtoStep[]
 }
 
 export const projectsSection = {
@@ -53,6 +64,8 @@ export const projectsSection = {
   caseStudy: "Read the case study",
   viewProject: "View project",
   details: "Details",
+  site: "Site",
+  diagram: "Diagram",
 }
 
 export const projects: ProtoProject[] = [
@@ -72,6 +85,12 @@ export const projects: ProtoProject[] = [
     ],
     description:
       "A publicly accessible geospatial portal. I work on both sides: React, TypeScript and Vite on the front end, .NET 10 on the back end, with PostgreSQL/PostGIS and SQL Server underneath. The geoportal lets people search and filter map layers, read dynamic legends and generate documents for print.",
+    steps: [
+      { text: "Layer order comes from the GeoServer layer group" },
+      { text: "Search and filter map layers" },
+      { text: "Read dynamic legends" },
+      { text: "Generate documents for print" },
+    ],
     details: [
       {
         label: "Geospatial services",
@@ -119,6 +138,33 @@ export const projects: ProtoProject[] = [
       { value: 233, label: "API routes" },
       { value: 59, label: "database migrations" },
     ],
+    shots: [
+      {
+        src: "/projects/aorus-home.jpg",
+        label: "Home",
+        alt: "Screenshot of the Aorus Tale home page, in Portuguese, with the game's title art and a button to start playing.",
+      },
+      {
+        src: "/projects/aorus-forum.jpg",
+        label: "Forum",
+        alt: "Screenshot of the Aorus Tale forum, in Portuguese: announcement and community categories beside a server status panel.",
+      },
+      {
+        src: "/projects/aorus-rankings.jpg",
+        label: "Rankings",
+        alt: "Screenshot of the Aorus Tale rankings page, in Portuguese, with ranking and class filters.",
+      },
+    ],
+    steps: [
+      { group: "Before", text: "Attempt 1 is declined" },
+      { group: "Before", text: "Order cancelled" },
+      { group: "Before", text: "Attempt 2 is approved" },
+      { group: "Before", text: "Fulfilment refuses: paid, nothing delivered" },
+      { group: "After", text: "Attempt 1 is declined" },
+      { group: "After", text: "Order stays open" },
+      { group: "After", text: "Attempt 2 is approved" },
+      { group: "After", text: "Order marked paid and delivered" },
+    ],
     details: [
       {
         label: "Game data",
@@ -163,6 +209,19 @@ export const projects: ProtoProject[] = [
     ],
     description:
       "A document assistant that works on private files entirely on the device, with a full RAG pipeline for searching and answering over them.",
+    shots: [
+      {
+        src: "/projects/stark-home.jpg",
+        label: "Landing page",
+        alt: "Screenshot of the STARK landing page: a headline beside a panel with an example question, its answer and the two source passages it cites.",
+      },
+    ],
+    steps: [
+      { text: "Query over private files" },
+      { text: "Semantic search and BM25" },
+      { text: "Cross-encoder reranker" },
+      { text: "Local inference through Ollama" },
+    ],
     details: [
       { label: "Retrieval", value: "Hybrid: semantic search, BM25 and a cross-encoder reranker." },
       {
@@ -175,9 +234,129 @@ export const projects: ProtoProject[] = [
       },
     ],
   },
+  {
+    id: "draft",
+    visual: "draft",
+    visualLabel:
+      "Diagram: a questionnaire is answered from a company knowledge base. Questions go to vector search over Pinecone embeddings, LangChain generates the answers, with Groq in production and Ollama locally.",
+    title: "Draft",
+    subtitle: "RFP and security questionnaire automation",
+    url: "https://draft-pink.vercel.app",
+    tags: ["LangChain", "Pinecone", "Next.js", "FastAPI"],
+    highlights: [
+      "RAG with LangChain and Pinecone embeddings",
+      "Groq in production, Ollama locally",
+      "GitHub Actions CI/CD to Vercel and Render",
+    ],
+    description:
+      "An AI-assisted workflow for filling in RFPs and security questionnaires from a company knowledge base: document retrieval and answer generation with LangChain, embeddings and vector search.",
+    shots: [
+      {
+        src: "/projects/draft-home.jpg",
+        label: "Landing page",
+        alt: "Screenshot of the Draft landing page, with its headline and an Open workspace button.",
+      },
+      {
+        src: "/projects/draft-inspect.jpg",
+        label: "Answer Inspector",
+        alt: "Screenshot of Draft's Answer Inspector screen: a question field and a Run button, with the workspace navigation on the left.",
+      },
+    ],
+    steps: [
+      { text: "RFPs and security questionnaires" },
+      { text: "Document retrieval: embeddings and vector search" },
+      { text: "Answer generation with LangChain" },
+      { text: "Groq in production, Ollama locally" },
+    ],
+    details: [
+      {
+        label: "Embeddings",
+        value: "Cloud and local flows, with Groq in production and Ollama locally.",
+      },
+      { label: "Delivery", value: "CI/CD with GitHub Actions, deployed on Vercel and Render." },
+    ],
+  },
+  {
+    id: "coderstein-events",
+    visual: "events",
+    visualLabel:
+      "Diagram: reusable components feed two production interfaces, LangChain features are wired into those interfaces, and Jest unit and end-to-end tests sit underneath.",
+    title: "CoderStein Events",
+    subtitle: "Enterprise event management platform",
+    meta: "CoderStein Portugal, July 2023 to July 2024",
+    tags: ["React", "Next.js", "Astro", "TypeScript", "Tailwind CSS"],
+    highlights: [
+      "Reusable React, Next.js and Astro components in TypeScript and Tailwind",
+      "LangChain features wired into production interfaces",
+      "Jest unit and end-to-end tests",
+    ],
+    description:
+      "A large-scale event management platform used in complex workflows. I built and maintained reusable UI components and added LangChain-based AI features to the production interfaces.",
+    steps: [
+      { text: "Reusable React, Next.js and Astro components" },
+      { text: "LangChain features wired into production interfaces" },
+      { text: "Jest unit and end-to-end tests" },
+    ],
+    details: [
+      { label: "Testing", value: "Unit and end-to-end tests with Jest, to cut regressions." },
+      {
+        label: "Team",
+        value: "A fully remote engineering team, with code reviews and iterative delivery.",
+      },
+    ],
+  },
 ]
 
-export const totalProjects = 5
+export const flowLabels = { before: "Before", after: "After" }
+
+// Employers and dates as written in components/projects.tsx and
+// app/llms.txt/route.ts. Betacode's start month is not given anywhere on the
+// site, so the timeline marks 2024 as approximate instead of picking a month.
+// Months are counted from January 2023.
+export const experience = {
+  label: "Experience",
+  title: "Where I've worked",
+  axisStart: 2023,
+  axisYears: 4,
+  approxNote: "Hatched: month not given",
+  items: [
+    {
+      name: "Winning",
+      dates: "May 2026 to present",
+      note: "Full stack developer on a public geospatial portal for the public administration.",
+      start: 40,
+      end: 48,
+      open: true,
+    },
+    {
+      name: "Betacode",
+      dates: "2024 to May 2026",
+      note: "Next.js, React, Python and FastAPI applications in production, including RAG pipelines and LLM integrations.",
+      approxStart: 12,
+      start: 24,
+      end: 41,
+    },
+    {
+      name: "CoderStein Portugal",
+      dates: "July 2023 to July 2024",
+      note: "Frontend on a large-scale event management platform.",
+      start: 6,
+      end: 19,
+    },
+  ] as { name: string; dates: string; note: string; start: number; end: number; approxStart?: number; open?: boolean }[],
+}
+
+export const palette = {
+  open: "Go to",
+  title: "Command palette",
+  placeholder: "Search",
+  empty: "No matches",
+  sections: "Sections",
+  projects: "Projects",
+  actions: "Actions",
+  theme: "Switch theme",
+}
+
 
 export const contact = {
   label: "Contact",

@@ -1,7 +1,7 @@
 "use client"
 
 import Link from "next/link"
-import { useEffect, useRef, useState, type ReactNode } from "react"
+import { useEffect, useRef, useState, type MouseEvent, type ReactNode } from "react"
 import { cn } from "@/lib/utils"
 
 const isExternal = (href: string) => href.startsWith("http")
@@ -22,11 +22,13 @@ export function ButtonLink({
   variant = "primary",
   children,
   arrow = true,
+  onClick,
 }: {
   href: string
   variant?: "primary" | "ghost"
   children: ReactNode
   arrow?: boolean
+  onClick?: (event: MouseEvent<HTMLAnchorElement>) => void
 }) {
   const external = isExternal(href)
   const className = cn("proto-btn", variant === "primary" ? "proto-btn--primary" : "proto-btn--ghost")
@@ -52,7 +54,7 @@ export function ButtonLink({
     )
   }
   return (
-    <Link href={href} className={className}>
+    <Link href={href} className={className} onClick={onClick}>
       {inner}
     </Link>
   )

@@ -21,11 +21,11 @@ export function SectionHeading({
 
   return (
     <header ref={ref} className="proto-heading mb-12 md:mb-16">
-      <div className="proto-heading__meta flex items-baseline justify-between gap-4 font-mono text-xs tracking-widest text-muted-foreground">
+      <div className="proto-heading__meta proto-meta flex items-baseline justify-between gap-4 text-muted-foreground">
         <span>
           <span className="text-accent">{index}</span>
           <span className="mx-2 text-border-strong">/</span>
-          <span className="uppercase">{label}</span>
+          <span>{label}</span>
         </span>
         {meta && <span>{meta}</span>}
       </div>
@@ -34,7 +34,7 @@ export function SectionHeading({
           <div className="proto-rule__accent" />
         </div>
       </div>
-      <h2 className="mt-8 text-3xl font-medium tracking-tight sm:text-4xl md:text-5xl">
+      <h2 className="proto-title mt-8">
         <span className="proto-line">
           <span>{title}</span>
         </span>

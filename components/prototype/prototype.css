@@ -18,8 +18,8 @@
 .proto-line {
   display: block;
   overflow: hidden;
-  padding-bottom: 0.1em;
-  margin-bottom: -0.1em;
+  padding-bottom: 0.16em;
+  margin-bottom: -0.16em;
 }
 
 .proto-line > span {
@@ -115,8 +115,8 @@
 
 .proto-rule {
   position: relative;
-  height: 1px;
-  background: var(--border);
+  height: 3px;
+  background: linear-gradient(var(--border), var(--border)) top / 100% 1px no-repeat;
   transform-origin: left;
 }
 
@@ -125,7 +125,7 @@
   top: 0;
   left: 0;
   width: 6rem;
-  height: 1px;
+  height: 3px;
   background: var(--accent);
 }
 
@@ -177,21 +177,6 @@
 
 /* ---------- Project card: pointer spotlight ---------- */
 
-.proto-card-wrap {
-  position: relative;
-}
-
-.proto-card-offset {
-  position: absolute;
-  inset: 0;
-  border: 1px solid color-mix(in oklch, var(--accent) 25%, transparent);
-  transform: translate(5px, 5px);
-  transition:
-    transform 400ms var(--proto-ease),
-    border-color 300ms ease-out;
-  pointer-events: none;
-}
-
 .proto-card {
   position: relative;
   isolation: isolate;
@@ -208,7 +193,7 @@
 }
 
 .proto-card::before {
-  inset: -1px;
+  inset: 0;
   padding: 1px;
   z-index: 2;
   background: radial-gradient(
@@ -246,14 +231,9 @@
 }
 
 @media (hover: hover) {
-  .proto-card-wrap:hover .proto-card::before,
-  .proto-card-wrap:hover .proto-card::after {
+  .proto-card:hover::before,
+  .proto-card:hover::after {
     opacity: 1;
-  }
-
-  .proto-card-wrap:hover .proto-card-offset {
-    transform: translate(9px, 9px);
-    border-color: color-mix(in oklch, var(--accent) 45%, transparent);
   }
 }
 
@@ -535,17 +515,6 @@
     transform: translate(3px, -3px);
   }
 
-  .proto-row:hover .pv-glyph-shift {
-    transform: translateY(-2px);
-  }
-
-  .proto-row:hover .pv-glyph-shift-down {
-    transform: translateY(2px);
-  }
-
-  .proto-row:hover .pv-glyph-accent {
-    stroke: var(--accent);
-  }
 }
 
 /* ---------- Copy button feedback ---------- */
@@ -581,17 +550,317 @@
   }
 }
 
+/* On narrow screens the hero text runs full width, so the grid is kept to the
+   top band where there is no body copy. */
+@media (max-width: 1023px) {
+  .proto-grid {
+    -webkit-mask-image: linear-gradient(to bottom, #000 0, transparent 300px);
+    mask-image: linear-gradient(to bottom, #000 0, transparent 300px);
+  }
+}
+
+/* ---------- Type ---------- */
+
+.proto .font-mono,
+.proto-meta {
+  font-variant-numeric: tabular-nums slashed-zero;
+}
+
+/* Metadata: always the mono face, small caps-like, wide tracking. */
+.proto-meta {
+  font-family: "Geist Mono", "Geist Mono Fallback", ui-monospace, monospace;
+  font-size: 0.6875rem;
+  line-height: 1.4;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.proto-display {
+  font-size: clamp(4.25rem, 11.5vw, 9.5rem);
+  font-weight: 600;
+  line-height: 0.86;
+  letter-spacing: -0.058em;
+  margin-left: -0.04em;
+}
+
+.proto-title {
+  font-size: clamp(2.75rem, 6.4vw, 5.75rem);
+  font-weight: 600;
+  line-height: 0.95;
+  letter-spacing: -0.048em;
+  text-wrap: balance;
+}
+
+.proto-h3 {
+  font-size: clamp(2.25rem, 3.4vw, 3.5rem);
+  font-weight: 600;
+  line-height: 1;
+  letter-spacing: -0.042em;
+}
+
+/* ---------- Hero: isometric layer stack ---------- */
+
+.hs {
+  --s: clamp(180px, 20vw, 280px);
+  --ink: color-mix(in oklch, var(--foreground) 42%, var(--border-strong));
+  --gap: calc(var(--s) * 0.27);
+  position: relative;
+  height: calc(var(--s) * 1.42);
+  perspective: 1400px;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.hs-drift,
+.hs-tilt {
+  transform-style: preserve-3d;
+}
+
+.hs-drift {
+  position: absolute;
+  inset: 0;
+}
+
+.hs-tilt {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: var(--s);
+  height: var(--s);
+  margin: calc(var(--s) / -2) 0 0 calc(var(--s) / -2);
+  transform: rotateX(calc(57deg + var(--ty, 0deg))) rotateZ(calc(-45deg + var(--tx, 0deg)));
+  transition: transform 350ms ease-out;
+}
+
+.hs-layer {
+  position: absolute;
+  inset: 0;
+  border: 1px solid var(--ink);
+  background: color-mix(in oklch, var(--surface-elevated) 90%, transparent);
+  transform: translateZ(calc(var(--i) * var(--gap) + var(--lift, 0px)));
+  transition:
+    transform 600ms var(--proto-ease),
+    opacity 300ms ease-out,
+    border-color 300ms ease-out,
+    background-color 300ms ease-out;
+  cursor: pointer;
+}
+
+.hs[data-active] .hs-layer:not([data-on]) {
+  opacity: 0.55;
+}
+
+.hs-layer[data-on] {
+  --lift: calc(var(--s) * 0.07);
+  border-color: var(--accent);
+  background: color-mix(in oklch, var(--accent) 10%, var(--surface));
+}
+
+.hs-art {
+  display: block;
+  width: 100%;
+  height: 100%;
+  fill: none;
+  stroke: var(--ink);
+  stroke-width: 1;
+  transition: stroke 300ms ease-out;
+}
+
+.hs-art rect,
+.hs-art polygon {
+  fill: var(--surface-elevated);
+}
+
+.hs-art .hs-art__key {
+  fill: color-mix(in oklch, var(--accent) 22%, var(--surface));
+}
+
+.hs-art__tag {
+  fill: var(--muted-foreground);
+  stroke: none;
+  font-size: 7px;
+  letter-spacing: 0.1em;
+}
+
+.hs-layer[data-on] .hs-art {
+  stroke: var(--accent);
+}
+
+.hs-layer[data-on] .hs-art__tag {
+  fill: var(--accent);
+}
+
+@keyframes hs-drift {
+  from {
+    transform: rotateY(-7deg) rotateX(2deg);
+  }
+  to {
+    transform: rotateY(7deg) rotateX(-2deg);
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .hs[data-live="true"] .hs-drift {
+    animation: hs-drift 9s ease-in-out infinite alternate;
+  }
+}
+
+@media (hover: hover) {
+  .hs:hover {
+    --gap: calc(var(--s) * 0.34);
+  }
+}
+
+/* Legend rows share the hover look when their layer is the active one. */
+.proto-row__n {
+  color: var(--muted-foreground);
+  transition: color 200ms ease-out;
+}
+
+.proto-row[data-on]::before {
+  transform: scaleX(1);
+  transform-origin: left;
+}
+
+.proto-row[data-on]::after {
+  transform: scaleY(1);
+  transform-origin: top;
+}
+
+.proto-row[data-on] .proto-row__n,
+.proto-row[data-on] .proto-row__arrow {
+  color: var(--accent);
+}
+
+/* ---------- Project rows: pinned stage ---------- */
+
+.proto-prow {
+  --stage-top: 4.5rem;
+  --stage-h: min(calc(100svh - 5.5rem), 44rem);
+  scroll-margin-top: var(--stage-top);
+}
+
+.proto-prow[data-pinned] .proto-track {
+  height: calc(var(--stage-h) + var(--scroll));
+  view-timeline: --prow block;
+  view-timeline-inset: var(--stage-top) calc(100svh - var(--stage-top) - var(--stage-h));
+}
+
+.proto-prow[data-pinned] .proto-stage {
+  position: sticky;
+  top: var(--stage-top);
+  height: var(--stage-h);
+  overflow: hidden;
+}
+
+.proto-progress {
+  display: none;
+}
+
+.proto-prow[data-pinned] .proto-progress {
+  display: block;
+  position: absolute;
+  z-index: 3;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 2px;
+  background: var(--accent);
+  transform-origin: left;
+  transform: scaleX(var(--p, 0));
+}
+
+@keyframes proto-progress {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+
+/* Where scroll-driven animations exist the bar runs on the compositor from
+   the track's view timeline; otherwise the scroll handler's --p drives it. */
+@supports (animation-timeline: view()) {
+  .proto-prow[data-pinned] .proto-progress {
+    animation: proto-progress linear both;
+    animation-timeline: --prow;
+    animation-range: contain 0% contain 100%;
+  }
+}
+
+.proto-step {
+  display: flex;
+  align-items: baseline;
+  gap: 0.75rem;
+  width: 100%;
+  padding: 0.3rem 0 0.3rem 0.75rem;
+  border-left: 2px solid var(--border);
+  text-align: left;
+  font-size: 0.9375rem;
+  line-height: 1.35;
+  color: var(--foreground);
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  transition:
+    color 250ms ease-out,
+    border-color 250ms ease-out;
+}
+
+.proto-step__n {
+  font-size: 0.6875rem;
+  color: var(--muted-foreground);
+  transition: color 250ms ease-out;
+}
+
+.proto-step[data-state="next"] {
+  color: var(--muted-foreground);
+}
+
+.proto-step[data-state="done"] {
+  border-left-color: color-mix(in oklch, var(--accent) 45%, var(--border));
+}
+
+.proto-step[data-state="current"] {
+  border-left-color: var(--accent);
+}
+
+.proto-step[data-state="current"] .proto-step__n {
+  color: var(--accent);
+}
+
+@media (pointer: coarse) {
+  .proto-step {
+    min-height: 2.75rem;
+    align-items: center;
+  }
+}
+
 /* ---------- Diagrams ---------- */
 
 .pv {
   display: block;
   width: 100%;
   height: auto;
-  font-size: 11px;
+  max-width: 38rem;
+  font-size: 12.5px;
+}
+
+.proto-prow[data-pinned] .pv {
+  height: 100%;
+  max-width: none;
+}
+
+/* On wide screens the diagram is drawn much larger than its viewBox, so the
+   labels are set smaller in viewBox units to land near 16px on screen. */
+@media (min-width: 1024px) {
+  .pv {
+    font-size: 8.25px;
+  }
 }
 
 .pv text {
   fill: var(--muted-foreground);
+  transition: fill 300ms ease-out;
 }
 
 .pv .pv-strong {
@@ -602,32 +871,35 @@
   fill: var(--accent);
 }
 
+.pv-line,
+.pv-line-accent,
+.pv-box,
+.pv-box-accent {
+  stroke-width: 1;
+  vector-effect: non-scaling-stroke;
+  transition: stroke 300ms ease-out;
+}
+
 .pv-line {
   fill: none;
   stroke: var(--border-strong);
-  stroke-width: 1;
-  vector-effect: non-scaling-stroke;
 }
 
 .pv-line-accent {
   fill: none;
   stroke: var(--accent);
-  stroke-width: 1.25;
-  vector-effect: non-scaling-stroke;
+  stroke-width: 1.5;
 }
 
 .pv-box {
   fill: var(--surface);
   stroke: var(--border-strong);
-  stroke-width: 1;
-  vector-effect: non-scaling-stroke;
 }
 
 .pv-box-accent {
-  fill: var(--surface);
+  fill: color-mix(in oklch, var(--accent) 8%, var(--surface));
   stroke: var(--accent);
-  stroke-width: 1;
-  vector-effect: non-scaling-stroke;
+  stroke-width: 1.5;
 }
 
 .pv-fill-accent {
@@ -635,34 +907,33 @@
 }
 
 .pv-fill-accent-soft {
-  fill: color-mix(in oklch, var(--accent) 16%, transparent);
+  fill: color-mix(in oklch, var(--accent) 18%, transparent);
 }
 
-.pv-fill-surface {
-  fill: var(--surface);
+.pv-el {
+  transition: opacity 400ms ease-out;
 }
 
-.pv-draw {
+.pv-off {
+  opacity: 0;
+}
+
+.pv-dim {
+  opacity: 0.42;
+}
+
+.pv-fill-line {
   stroke-dasharray: 1;
   stroke-dashoffset: 0;
+}
+
+.pv-undrawn {
+  stroke-dashoffset: 1;
 }
 
 .pv-packet {
   fill: var(--accent);
   opacity: 0;
-}
-
-.pv-pulse {
-  opacity: 0;
-}
-
-.pv-glyph-shift,
-.pv-glyph-shift-down {
-  transition: transform 300ms var(--proto-ease);
-}
-
-.pv-glyph-accent {
-  transition: stroke 200ms ease-out;
 }
 
 @keyframes pv-draw {
@@ -679,8 +950,8 @@
     offset-distance: 0%;
     opacity: 0;
   }
-  8%,
-  88% {
+  10%,
+  85% {
     opacity: 1;
   }
   100% {
@@ -689,67 +960,311 @@
   }
 }
 
-@keyframes pv-pulse {
-  0%,
-  100% {
-    opacity: 0;
-  }
-  12%,
-  28% {
-    opacity: 1;
-  }
-  40% {
-    opacity: 0;
-  }
-}
-
 @media (prefers-reduced-motion: no-preference) {
-  /* Draw-in when the diagram scrolls into view. */
-  .pv[data-state="pre"] .pv-draw {
-    stroke-dashoffset: 1;
-  }
-
-  .pv[data-state="in"] .pv-draw {
-    transition: stroke-dashoffset 600ms ease-in-out var(--d, 0ms);
-  }
-
-  .pv[data-state="pre"] .pv-pop {
-    opacity: 0;
-    transform: translateY(6px);
-  }
-
-  .pv[data-state="in"] .pv-pop {
-    transition:
-      opacity 400ms ease-out var(--d, 0ms),
-      transform 500ms var(--proto-ease) var(--d, 0ms);
-  }
-
-  .pv[data-state="pre"] .pv-layer {
-    opacity: 0;
-    transform: translateY(var(--collapse, 0px));
-  }
-
-  .pv[data-state="in"] .pv-layer {
-    transition:
-      opacity 400ms ease-out var(--d, 0ms),
-      transform 800ms var(--proto-ease) var(--d, 0ms);
+  .pv-fill-line {
+    transition: stroke-dashoffset 500ms ease-out var(--d, 0ms);
   }
 
   /* Loops only run while the diagram is on screen (data-live). */
   .pv[data-live="true"] .pv-packet {
     animation: pv-travel var(--dur, 3.2s) linear var(--d, 0ms) infinite;
   }
+}
 
-  .pv[data-live="true"] .pv-pulse {
-    animation: pv-pulse 6s ease-in-out var(--d, 0ms) infinite;
+@media (prefers-reduced-motion: reduce) {
+  .pv-el,
+  .hs-layer,
+  .hs-tilt {
+    transition: none;
   }
 }
 
-/* On narrow screens the hero text runs full width, so the grid is kept to the
-   top band where there is no body copy. */
-@media (max-width: 1023px) {
-  .proto-grid {
-    -webkit-mask-image: linear-gradient(to bottom, #000 0, transparent 300px);
-    mask-image: linear-gradient(to bottom, #000 0, transparent 300px);
+/* ---------- Timeline ---------- */
+
+.proto-timeline__lane {
+  background-image: linear-gradient(to right, var(--border) 1px, transparent 1px);
+  background-size: 25% 100%;
+}
+
+.proto-timeline__bar {
+  position: absolute;
+  top: 6px;
+  bottom: 6px;
+  background: var(--accent);
+  transform-origin: left;
+}
+
+.proto-timeline__bar[data-open] {
+  -webkit-mask-image: linear-gradient(to right, #000 55%, transparent);
+  mask-image: linear-gradient(to right, #000 55%, transparent);
+}
+
+.proto-timeline__bar--approx {
+  background: repeating-linear-gradient(
+    135deg,
+    color-mix(in oklch, var(--accent) 70%, transparent) 0 2px,
+    transparent 2px 6px
+  );
+  border: 1px solid color-mix(in oklch, var(--accent) 55%, transparent);
+  border-right: 0;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .proto-timeline[data-state="pre"] .proto-timeline__bar {
+    transform: scaleX(0);
+  }
+
+  .proto-timeline[data-state="in"] .proto-timeline__bar {
+    transition: transform 800ms var(--proto-ease) var(--d, 0ms);
+  }
+}
+
+/* ---------- Command palette ---------- */
+
+.proto-palette-open {
+  position: fixed;
+  right: 1rem;
+  bottom: 1rem;
+  z-index: 30;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.625rem;
+  min-height: 44px;
+  padding: 0 0.875rem;
+  border: 1px solid var(--border-strong);
+  background: var(--surface-elevated);
+  color: var(--foreground);
+  font-size: 0.6875rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  cursor: pointer;
+  touch-action: manipulation;
+  transition:
+    border-color 200ms ease-out,
+    transform 120ms ease-out;
+}
+
+.proto-palette-open kbd {
+  font: inherit;
+  color: var(--muted-foreground);
+  border-left: 1px solid var(--border-strong);
+  padding-left: 0.625rem;
+}
+
+.proto-palette-open:active {
+  transform: scale(0.97);
+}
+
+@media (hover: hover) {
+  .proto-palette-open:hover {
+    border-color: var(--accent);
+  }
+}
+
+@media (pointer: coarse), (max-width: 640px) {
+  .proto-palette-open kbd {
+    display: none;
+  }
+}
+
+.proto-palette {
+  width: min(36rem, calc(100vw - 2rem));
+  max-width: none;
+  margin: 12vh auto 0;
+  padding: 0;
+  border: 1px solid var(--border-strong);
+  background: var(--surface);
+  color: var(--foreground);
+}
+
+.proto-palette::backdrop {
+  background: color-mix(in oklch, var(--background) 78%, transparent);
+}
+
+.proto-palette__item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  min-height: 44px;
+  padding: 0 1rem;
+  border-left: 2px solid transparent;
+  cursor: pointer;
+}
+
+.proto-palette__item[aria-selected="true"] {
+  background: var(--surface-elevated);
+  border-left-color: var(--accent);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .proto-palette[open] {
+    animation: proto-fade-up 180ms var(--proto-ease) both;
+  }
+}
+
+/* Shared-element move from the card title to the case study title. */
+::view-transition-group(proto-case-title) {
+  animation-duration: 420ms;
+  animation-timing-function: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* ---------- Project visual: screenshot and diagram layers ---------- */
+
+.proto-layers {
+  display: grid;
+  place-items: center;
+  width: 100%;
+  min-height: 0;
+}
+
+.proto-prow[data-pinned] .proto-layers,
+.proto-prow[data-pinned] .proto-diagram {
+  height: 100%;
+}
+
+.proto-layers > * {
+  grid-area: 1 / 1;
+  min-width: 0;
+}
+
+.proto-diagram {
+  width: 100%;
+  display: flex;
+  justify-content: center;
+}
+
+.proto-layers > :is(.proto-shot, .proto-diagram) {
+  transition:
+    opacity 400ms ease-out,
+    visibility 0s linear 0s;
+}
+
+.proto-layers > :is(.proto-shot, .proto-diagram):not([data-show]) {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transition:
+    opacity 400ms ease-out,
+    visibility 0s linear 400ms;
+}
+
+/* Browser-style frame. The captures are dark, so the frame keeps its own
+   dark chrome in both themes instead of following the page tokens. */
+.proto-shot {
+  --chrome: oklch(0.19 0.012 250);
+  --chrome-line: oklch(0.34 0.012 250);
+  --chrome-text: oklch(0.74 0.012 250);
+  width: 100%;
+  max-width: 46rem;
+  border: 1px solid var(--chrome-line);
+  background: var(--chrome);
+  box-shadow: 6px 6px 0 0 color-mix(in oklch, var(--accent) 35%, transparent);
+}
+
+.proto-prow[data-pinned] .proto-shot {
+  max-width: min(100%, calc((var(--stage-h) - 10rem) * 1.6));
+}
+
+.proto-shot__bar {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  height: 1.75rem;
+  padding: 0 0.625rem;
+  border-bottom: 1px solid var(--chrome-line);
+  color: var(--chrome-text);
+  font-size: 0.6875rem;
+  letter-spacing: 0.04em;
+}
+
+.proto-shot__dots {
+  display: flex;
+  gap: 4px;
+}
+
+.proto-shot__dots i {
+  width: 6px;
+  height: 6px;
+  background: var(--chrome-line);
+}
+
+.proto-shot__view {
+  position: relative;
+  aspect-ratio: 1600 / 1000;
+  overflow: hidden;
+}
+
+.proto-shot__view img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  opacity: 0;
+  transition: opacity 450ms ease-out;
+}
+
+.proto-shot__view img[data-on] {
+  opacity: 1;
+}
+
+.proto-tabs {
+  position: absolute;
+  top: 0.75rem;
+  left: 0.75rem;
+  z-index: 2;
+  display: flex;
+  border: 1px solid var(--border-strong);
+  background: var(--surface);
+}
+
+.proto-tabs button,
+.proto-chip {
+  min-height: 2rem;
+  padding: 0 0.75rem;
+  font-size: 0.6875rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--muted-foreground);
+  cursor: pointer;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+  transition:
+    color 200ms ease-out,
+    background-color 200ms ease-out,
+    border-color 200ms ease-out;
+}
+
+.proto-chip {
+  border: 1px solid var(--border-strong);
+}
+
+.proto-tabs button[aria-pressed="true"],
+.proto-chip[aria-pressed="true"] {
+  background: var(--foreground);
+  border-color: var(--foreground);
+  color: var(--background);
+}
+
+@media (hover: hover) {
+  .proto-tabs button:not([aria-pressed="true"]):hover,
+  .proto-chip:not([aria-pressed="true"]):hover {
+    color: var(--foreground);
+    border-color: var(--accent);
+  }
+}
+
+@media (pointer: coarse), (max-width: 640px) {
+  .proto-tabs button,
+  .proto-chip {
+    min-height: 2.75rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .proto-layers > :is(.proto-shot, .proto-diagram),
+  .proto-shot__view img {
+    transition: none;
   }
 }

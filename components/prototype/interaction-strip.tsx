@@ -31,8 +31,8 @@ function Cell({
 // states can be tried in one place.
 export function InteractionStrip() {
   return (
-    <section className="border-t border-border px-4 py-20 sm:px-6 md:px-12 md:py-24 lg:px-24">
-      <SectionHeading index="02" label={strip.label} title={strip.title} />
+    <section className="border-t border-border px-4 py-20 sm:px-6 md:px-12 md:py-28 lg:px-24">
+      <SectionHeading index="03" label={strip.label} title={strip.title} />
       <Reveal>
         <div className="grid grid-cols-1 gap-px border border-border bg-border md:grid-cols-2 xl:grid-cols-6">
           <Cell label={strip.groups.buttons} className="xl:col-span-2">
