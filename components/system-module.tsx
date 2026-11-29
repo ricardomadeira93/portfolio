@@ -1,5 +1,6 @@
 "use client"
 
+import Image from "next/image"
 import Link from "next/link"
 import { useEffect, useRef, useState } from "react"
 import { cn } from "@/lib/utils"
@@ -12,6 +13,7 @@ interface SystemModuleProps {
   tags: string[]
   description: string
   url?: string
+  image?: string
   caseHref?: string
   caseLabel?: string
   ctaLabel?: string
@@ -31,6 +33,7 @@ export function SystemModule({
   tags,
   description,
   url,
+  image,
   caseHref,
   caseLabel = "Read the case study",
   ctaLabel = "View project",
@@ -124,6 +127,22 @@ export function SystemModule({
           )}
         />
       </header>
+
+      {image && (
+        <div className="overflow-hidden border-b border-border bg-background">
+          <Image
+            src={image}
+            alt={subtitle ? `${title}: ${subtitle}` : title}
+            width={1600}
+            height={1000}
+            sizes="(min-width: 1024px) 50vw, 100vw"
+            className={cn(
+              "h-auto w-full transition-transform duration-700 ease-out",
+              isHovered && "scale-[1.02]"
+            )}
+          />
+        </div>
+      )}
 
       <ul
         className={cn(

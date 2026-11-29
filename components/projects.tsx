@@ -551,6 +551,13 @@ const highlights: Record<SiteLanguage, Record<string, string[]>> = {
   },
 }
 
+// Screenshots of the live sites, keyed by project URL so all languages share them.
+const screenshots: Record<string, string> = {
+  "https://www.aorustale.com/": "/projects/aorus-home.jpg",
+  "https://stark-snowy.vercel.app/": "/projects/stark-home.jpg",
+  "https://draft-pink.vercel.app": "/projects/draft-home.jpg",
+}
+
 // The current role spans the full width; the other four sit in a 2x2 grid.
 const layout = ["lg:col-span-2"]
 
@@ -576,6 +583,7 @@ export function Projects() {
           <div key={project.title} className={layout[index]}>
             <SystemModule
               {...project}
+              image={project.url ? screenshots[project.url] : undefined}
               highlights={highlights[language][project.title]}
               detailsLabel={t.details[language]}
               ctaLabel={t.viewProject[language]}
