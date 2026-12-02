@@ -27,7 +27,7 @@ export function ThemeToggle() {
 
   if (!mounted) {
     return (
-      <div className="h-8 w-[56px] border border-border bg-surface/30 sm:w-[72px]" />
+      <div className="h-8 pointer-coarse:h-11 w-[56px] border border-border bg-surface/30 sm:w-[72px]" />
     )
   }
 
@@ -37,8 +37,8 @@ export function ThemeToggle() {
     <button
       onClick={() => switchTheme(isDark ? "light" : "dark")}
       className={cn(
-        "group relative flex h-8 items-center gap-1 border border-border bg-surface px-2.5 py-1.5 sm:px-3",
-        "font-mono text-xs uppercase tracking-wider",
+        "group relative flex h-8 pointer-coarse:h-11 items-center gap-1 border border-border bg-surface px-2.5 py-1.5 sm:px-3",
+        "text-xs",
         "transition-colors duration-300",
         "hover:border-accent/50 hover:text-accent"
       )}

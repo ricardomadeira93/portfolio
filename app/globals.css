@@ -261,3 +261,145 @@ html[data-theme-wipe]::view-transition-new(theme-wipe-edge) {
     transform: translateX(calc(-100vw + 2px));
   }
 }
+
+/* Aorus Tale case study: two pigments from the Aorus site's own tokens
+   (app/globals.css in that repo): lapis lazuli for the signed path to the
+   game's data, carnelian for open questions. Lightened in dark mode for contrast. */
+:root {
+  --case-lapis: #2e5a94;
+  --case-carnelian: #a8432a;
+}
+.dark {
+  --case-lapis: #86aee6;
+  --case-carnelian: #e08a6e;
+}
+
+/* Aorus case study, visual version: the request path and the cache timeline.
+   Both play once when data-play is true; everything is fully visible at rest
+   and with reduced motion. */
+.rp-node {
+  border-color: var(--border);
+  transition: border-color 0.3s, box-shadow 0.3s;
+}
+.rp-link {
+  position: relative;
+  height: 1.75rem;
+}
+.rp-link::before {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: 0;
+  bottom: 0;
+  border-left: 1px dashed var(--border-strong);
+}
+.rp-dot {
+  position: absolute;
+  left: calc(50% - 4px);
+  top: 0;
+  width: 8px;
+  height: 8px;
+  border-radius: 9999px;
+  background: var(--case-lapis);
+  opacity: 0;
+}
+@media (min-width: 640px) {
+  .rp-link {
+    height: auto;
+  }
+  .rp-link::before {
+    left: 0;
+    right: 0;
+    top: 50%;
+    bottom: auto;
+    border-left: 0;
+    border-top: 1px dashed var(--border-strong);
+  }
+  .rp-dot {
+    top: calc(50% - 4px);
+    left: 0;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .rp[data-play="true"] .rp-dot {
+    animation: rp-down 0.9s ease-in-out forwards;
+    animation-delay: calc(var(--i) * 0.9s + 0.3s);
+  }
+  .rp[data-play="true"] .rp-node {
+    animation: rp-arrive 0.9s ease-out forwards;
+    animation-delay: calc(var(--i) * 0.9s);
+  }
+  .rp[data-play="true"] .rp-node.rp-signed {
+    animation-name: rp-arrive-signed;
+  }
+  @media (min-width: 640px) {
+    .rp[data-play="true"] .rp-dot {
+      animation-name: rp-across;
+    }
+  }
+}
+@keyframes rp-down {
+  0% { top: 0; opacity: 1; }
+  100% { top: calc(100% - 8px); opacity: 0.2; }
+}
+@keyframes rp-across {
+  0% { left: 0; opacity: 1; }
+  100% { left: calc(100% - 8px); opacity: 0.2; }
+}
+@keyframes rp-arrive {
+  0% { border-color: var(--border); }
+  30%, 100% { border-color: var(--foreground); }
+}
+@keyframes rp-arrive-signed {
+  0% { border-color: var(--border); box-shadow: none; }
+  30%, 100% { border-color: var(--case-lapis); box-shadow: 0 0 0 1px var(--case-lapis); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .rp-node.rp-signed {
+    border-color: var(--case-lapis);
+  }
+}
+
+.ct-cover,
+.ct-head {
+  display: none;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .ct[data-play="false"] .ct-cover {
+    display: block;
+    background: var(--background);
+  }
+  .ct[data-play="true"] .ct-cover {
+    display: block;
+    background: var(--background);
+    animation: ct-reveal 4.5s linear forwards;
+  }
+  .ct[data-play="true"] .ct-head {
+    display: block;
+    animation: ct-sweep 4.5s linear forwards;
+  }
+}
+@keyframes ct-reveal {
+  from { left: 0; }
+  to { left: 100%; }
+}
+@keyframes ct-sweep {
+  0% { left: 0; opacity: 1; }
+  95% { opacity: 1; }
+  100% { left: 100%; opacity: 0; }
+}
+
+/* Hero and footer entrance. Content is visible by default (no scripts, reduced
+   motion); the fade only runs when the system allows motion. */
+@media (prefers-reduced-motion: no-preference) {
+  .enter {
+    animation: offset-slide 0.45s cubic-bezier(0.16, 1, 0.3, 1) backwards;
+    animation-delay: var(--d, 0ms);
+  }
+}
+
+/* One visible focus ring for every link and control. */
+:where(a, button, select, summary, [tabindex]):focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}

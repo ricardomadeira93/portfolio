@@ -1,3 +1,4 @@
+import { aorusTitle, aorusUrl, aorusCasePath } from "./aorus-case"
 import type { SiteLanguage } from "./site"
 
 export interface Project {
@@ -13,6 +14,47 @@ export interface Project {
 
 export const projects: Record<SiteLanguage, Project[]> = {
   en: [
+    {
+      title: aorusTitle,
+      subtitle: "Community site, player dashboard and back office for a private game server",
+      meta: "Since May 2026, for the server's owner",
+      url: aorusUrl,
+      caseHref: aorusCasePath,
+      tags: ["Next.js", "TypeScript", "Supabase", "SQL Server", "Mercado Pago"],
+      description:
+        "The community site of a private online game server. One Next.js codebase serves three groups: visitors reading news, guides and rankings, players with a dashboard, forum, clan pages and store, and staff running orders, support, moderation and content from a back office. I am its only developer: I built it and maintain it for the server's owner, including the signed service on a VPS that is the only way the site reaches the game's SQL Server databases.",
+      details: [
+        {
+          label: "Size",
+          value: "71 pages, 230 API routes and 59 database migrations, counted in the repository on 2 December 2026.",
+        },
+        {
+          label: "Game data",
+          value:
+            "The game's databases are reached only through a Node service on a VPS. Every request is signed with HMAC and carries a one-time ID, and the service accepts a fixed list of 39 actions.",
+        },
+        {
+          label: "Payments",
+          value:
+            "Mercado Pago with signature-checked webhooks and a reconciliation job. A declined retry no longer cancels an order that is approved later. Freight quotes from Melhor Envio are signed, so the price cannot be edited in the browser.",
+        },
+        {
+          label: "Back office",
+          value:
+            "29 admin pages: users, bans, coupons, orders, reconciliation, shipments, tickets, CMS and moderation.",
+        },
+        {
+          label: "Analytics",
+          value:
+            "Admin charts in Recharts for active players and revenue. A separate 5-minute sampler keeps peak history from being overwritten.",
+        },
+        {
+          label: "Voice rooms",
+          value:
+            "WebRTC rooms on LiveKit from September 2026. Voice was switched off on 1 December 2026 and the text chat stayed.",
+        },
+      ],
+    },
     {
       title: "GIS Project",
       subtitle: "Geospatial portal for the public administration",
@@ -44,47 +86,6 @@ export const projects: Record<SiteLanguage, Project[]> = {
           label: "Testing",
           value:
             "Vitest, Playwright and xUnit, CI pipelines on Azure DevOps, and acceptance criteria checked with the client.",
-        },
-      ],
-    },
-    {
-      title: "Aorus Tale",
-      subtitle: "Website and operations system for an online game",
-      meta: "Since May 2026",
-      url: "https://www.aorustale.com/",
-      caseHref: "/case-studies/payment-retries",
-      tags: ["Next.js", "TypeScript", "Supabase", "Mercado Pago", "SQL Server"],
-      description:
-        "The website and operations system around an online game. Players get a dashboard, forum, clan pages, a store and voice rooms. Staff get a back office for orders, support, moderation and content. I built it end to end, including the service that lets the site read and act on the game's databases.",
-      details: [
-        {
-          label: "Size",
-          value: "71 pages, 233 API routes and 59 database migrations.",
-        },
-        {
-          label: "Game data",
-          value:
-            "The game's databases are reached only through a signed HTTP service with a fixed list of actions, never directly from the site.",
-        },
-        {
-          label: "Payments",
-          value:
-            "Mercado Pago with signature-checked webhooks. A declined retry no longer cancels an order that is approved later. Freight quotes through the Melhor Envio API. Order status updates over Supabase Realtime channels.",
-        },
-        {
-          label: "Back office",
-          value:
-            "About 35 pages: users, bans, coupons, orders, reconciliation, shipments, tickets, CMS and moderation.",
-        },
-        {
-          label: "Analytics",
-          value:
-            "Admin charts in Recharts for active players and revenue. A separate 5-minute sampler keeps peak history from being overwritten.",
-        },
-        {
-          label: "Voice rooms",
-          value:
-            "WebRTC rooms on LiveKit. The server issues short-lived room tokens and the browser joins with livekit-client, with screen share, Krisp noise suppression, chat and moderation.",
         },
       ],
     },
@@ -152,6 +153,47 @@ export const projects: Record<SiteLanguage, Project[]> = {
   ],
   "pt-PT": [
     {
+      title: aorusTitle,
+      subtitle: "Site de comunidade, área de jogador e backoffice para um servidor privado de um jogo",
+      meta: "Desde maio de 2026, para o dono do servidor",
+      url: aorusUrl,
+      caseHref: aorusCasePath,
+      tags: ["Next.js", "TypeScript", "Supabase", "SQL Server", "Mercado Pago"],
+      description:
+        "O site de comunidade de um servidor privado de um jogo online. Uma única base de código Next.js serve três públicos: visitantes que leem notícias, guias e rankings, jogadores com dashboard, fórum, páginas de clãs e loja, e a equipa, que gere pedidos, suporte, moderação e conteúdo num backoffice. Sou o único programador: construí-o e mantenho-o para o dono do servidor, incluindo o serviço assinado numa VPS que é a única via do site para as bases de dados SQL Server do jogo.",
+      details: [
+        {
+          label: "Dimensão",
+          value: "71 páginas, 230 rotas de API e 59 migrações de base de dados, contadas no repositório a 2 de dezembro de 2026.",
+        },
+        {
+          label: "Dados do jogo",
+          value:
+            "As bases de dados do jogo só são acedidas através de um serviço Node numa VPS. Cada pedido é assinado com HMAC e leva um ID de uso único, e o serviço aceita uma lista fixa de 39 ações.",
+        },
+        {
+          label: "Pagamentos",
+          value:
+            "Mercado Pago com webhooks de assinatura verificada e uma tarefa de reconciliação. Uma nova tentativa recusada já não cancela um pedido aprovado mais tarde. As cotações de frete do Melhor Envio são assinadas, por isso o preço não pode ser alterado no browser.",
+        },
+        {
+          label: "Backoffice",
+          value:
+            "29 páginas de administração: utilizadores, banimentos, cupões, pedidos, reconciliação, envios, tickets, CMS e moderação.",
+        },
+        {
+          label: "Analítica",
+          value:
+            "Gráficos de administração em Recharts para jogadores ativos e receita. Um amostrador separado, de 5 em 5 minutos, impede que o histórico de picos seja apagado.",
+        },
+        {
+          label: "Salas de voz",
+          value:
+            "Salas WebRTC em LiveKit desde setembro de 2026. A voz foi desligada a 1 de dezembro de 2026 e o chat de texto ficou.",
+        },
+      ],
+    },
+    {
       title: "Projeto GIS",
       subtitle: "Portal geoespacial para a administração pública",
       meta: "Winning, desde maio de 2026",
@@ -182,47 +224,6 @@ export const projects: Record<SiteLanguage, Project[]> = {
           label: "Testes",
           value:
             "Vitest, Playwright e xUnit, pipelines de CI no Azure DevOps e validação dos critérios de aceitação junto do cliente.",
-        },
-      ],
-    },
-    {
-      title: "Aorus Tale",
-      subtitle: "Site e sistema de operações para um jogo online",
-      meta: "Desde maio de 2026",
-      url: "https://www.aorustale.com/",
-      caseHref: "/case-studies/payment-retries",
-      tags: ["Next.js", "TypeScript", "Supabase", "Mercado Pago", "SQL Server"],
-      description:
-        "O site e o sistema de operações à volta de um jogo online. Os jogadores têm dashboard, fórum, páginas de clãs, loja e salas de voz. A equipa tem um backoffice para pedidos, suporte, moderação e conteúdo. Construí tudo de ponta a ponta, incluindo o serviço que permite ao site ler e agir sobre as bases de dados do jogo.",
-      details: [
-        {
-          label: "Dimensão",
-          value: "71 páginas, 233 rotas de API e 59 migrações de base de dados.",
-        },
-        {
-          label: "Dados do jogo",
-          value:
-            "As bases de dados do jogo só são acedidas através de um serviço HTTP assinado com uma lista fixa de ações, nunca diretamente a partir do site.",
-        },
-        {
-          label: "Pagamentos",
-          value:
-            "Mercado Pago com webhooks de assinatura verificada. Uma nova tentativa recusada já não cancela um pedido aprovado mais tarde. Cotações de frete pela API do Melhor Envio. Estado dos pedidos atualizado por canais Supabase Realtime.",
-        },
-        {
-          label: "Backoffice",
-          value:
-            "Cerca de 35 páginas: utilizadores, banimentos, cupões, pedidos, reconciliação, envios, tickets, CMS e moderação.",
-        },
-        {
-          label: "Analítica",
-          value:
-            "Gráficos de administração em Recharts para jogadores ativos e receita. Um amostrador separado, de 5 em 5 minutos, impede que o histórico de picos seja apagado.",
-        },
-        {
-          label: "Salas de voz",
-          value:
-            "Salas WebRTC em LiveKit. O servidor emite tokens de sala de curta duração e o browser entra com livekit-client, com partilha de ecrã, supressão de ruído Krisp, chat e moderação.",
         },
       ],
     },
@@ -293,6 +294,47 @@ export const projects: Record<SiteLanguage, Project[]> = {
   ],
   es: [
     {
+      title: aorusTitle,
+      subtitle: "Sitio de comunidad, panel de jugador y backoffice para un servidor privado de un juego",
+      meta: "Desde mayo de 2026, para el dueño del servidor",
+      url: aorusUrl,
+      caseHref: aorusCasePath,
+      tags: ["Next.js", "TypeScript", "Supabase", "SQL Server", "Mercado Pago"],
+      description:
+        "El sitio de comunidad de un servidor privado de un juego online. Una sola base de código Next.js sirve a tres públicos: visitantes que leen noticias, guías y rankings, jugadores con panel, foro, páginas de clanes y tienda, y el equipo, que gestiona pedidos, soporte, moderación y contenido desde un backoffice. Soy su único desarrollador: lo construí y lo mantengo para el dueño del servidor, incluido el servicio firmado en un VPS que es la única vía del sitio hacia las bases de datos SQL Server del juego.",
+      details: [
+        {
+          label: "Tamaño",
+          value: "71 páginas, 230 rutas de API y 59 migraciones de base de datos, contadas en el repositorio el 2 de diciembre de 2026.",
+        },
+        {
+          label: "Datos del juego",
+          value:
+            "Las bases de datos del juego solo se alcanzan a través de un servicio Node en un VPS. Cada petición va firmada con HMAC y lleva un ID de un solo uso, y el servicio acepta una lista fija de 39 acciones.",
+        },
+        {
+          label: "Pagos",
+          value:
+            "Mercado Pago con webhooks de firma verificada y una tarea de conciliación. Un reintento rechazado ya no cancela un pedido aprobado más tarde. Las cotizaciones de envío de Melhor Envio van firmadas, así que el precio no se puede cambiar en el navegador.",
+        },
+        {
+          label: "Backoffice",
+          value:
+            "29 páginas de administración: usuarios, bloqueos, cupones, pedidos, conciliación, envíos, tickets, CMS y moderación.",
+        },
+        {
+          label: "Analítica",
+          value:
+            "Gráficos de administración en Recharts de jugadores activos e ingresos. Un muestreador aparte, cada 5 minutos, evita que se sobrescriba el historial de picos.",
+        },
+        {
+          label: "Salas de voz",
+          value:
+            "Salas WebRTC en LiveKit desde septiembre de 2026. La voz se apagó el 1 de diciembre de 2026 y el chat de texto se quedó.",
+        },
+      ],
+    },
+    {
       title: "Proyecto GIS",
       subtitle: "Portal geoespacial para la administración pública",
       meta: "Winning, desde mayo de 2026",
@@ -323,47 +365,6 @@ export const projects: Record<SiteLanguage, Project[]> = {
           label: "Pruebas",
           value:
             "Vitest, Playwright y xUnit, pipelines de CI en Azure DevOps y validación de los criterios de aceptación con el cliente.",
-        },
-      ],
-    },
-    {
-      title: "Aorus Tale",
-      subtitle: "Sitio y sistema de operaciones para un juego online",
-      meta: "Desde mayo de 2026",
-      url: "https://www.aorustale.com/",
-      caseHref: "/case-studies/payment-retries",
-      tags: ["Next.js", "TypeScript", "Supabase", "Mercado Pago", "SQL Server"],
-      description:
-        "El sitio web y el sistema de operaciones alrededor de un juego online. Los jugadores tienen panel, foro, páginas de clanes, tienda y salas de voz. El equipo tiene un backoffice para pedidos, soporte, moderación y contenido. Lo construí de punta a punta, incluido el servicio que permite al sitio leer y actuar sobre las bases de datos del juego.",
-      details: [
-        {
-          label: "Tamaño",
-          value: "71 páginas, 233 rutas de API y 59 migraciones de base de datos.",
-        },
-        {
-          label: "Datos del juego",
-          value:
-            "Las bases de datos del juego solo se alcanzan a través de un servicio HTTP firmado con una lista fija de acciones, nunca directamente desde el sitio.",
-        },
-        {
-          label: "Pagos",
-          value:
-            "Mercado Pago con webhooks de firma verificada. Un reintento rechazado ya no cancela un pedido aprobado más tarde. Cotizaciones de envío con la API de Melhor Envio. Estado de los pedidos actualizado por canales de Supabase Realtime.",
-        },
-        {
-          label: "Backoffice",
-          value:
-            "Unas 35 páginas: usuarios, bloqueos, cupones, pedidos, conciliación, envíos, tickets, CMS y moderación.",
-        },
-        {
-          label: "Analítica",
-          value:
-            "Gráficos de administración en Recharts de jugadores activos e ingresos. Un muestreador aparte, cada 5 minutos, evita que se sobrescriba el historial de picos.",
-        },
-        {
-          label: "Salas de voz",
-          value:
-            "Salas WebRTC en LiveKit. El servidor emite tokens de sala de corta duración y el navegador entra con livekit-client, con pantalla compartida, supresión de ruido Krisp, chat y moderación.",
         },
       ],
     },
@@ -443,8 +444,8 @@ export const highlights: Record<SiteLanguage, Record<string, string[]>> = {
       "PostGIS and SQL Server behind a .NET 10 API, GeoMedia data migrated",
       "Vitest, Playwright and xUnit, CI on Azure DevOps",
     ],
-    "Aorus Tale": [
-      "Voice rooms on LiveKit, with screen share and Krisp noise suppression",
+    [aorusTitle]: [
+      "One codebase for public visitors, logged-in players and staff",
       "Mercado Pago payments with signature-checked webhooks",
       "Game databases reached only through a signed Node service",
     ],
@@ -470,8 +471,8 @@ export const highlights: Record<SiteLanguage, Record<string, string[]>> = {
       "PostGIS e SQL Server atrás de uma API .NET 10, dados do GeoMedia migrados",
       "Vitest, Playwright e xUnit, CI no Azure DevOps",
     ],
-    "Aorus Tale": [
-      "Salas de voz em LiveKit, com partilha de ecrã e supressão de ruído Krisp",
+    [aorusTitle]: [
+      "Uma base de código para visitantes, jogadores com sessão iniciada e equipa",
       "Pagamentos Mercado Pago com webhooks de assinatura verificada",
       "Bases de dados do jogo acedidas só através de um serviço Node assinado",
     ],
@@ -497,8 +498,8 @@ export const highlights: Record<SiteLanguage, Record<string, string[]>> = {
       "PostGIS y SQL Server detrás de una API .NET 10, datos de GeoMedia migrados",
       "Vitest, Playwright y xUnit, CI en Azure DevOps",
     ],
-    "Aorus Tale": [
-      "Salas de voz en LiveKit, con pantalla compartida y supresión de ruido Krisp",
+    [aorusTitle]: [
+      "Una base de código para visitantes, jugadores con sesión iniciada y equipo",
       "Pagos con Mercado Pago y webhooks de firma verificada",
       "Bases de datos del juego alcanzadas solo a través de un servicio Node firmado",
     ],
@@ -522,13 +523,13 @@ export const highlights: Record<SiteLanguage, Record<string, string[]>> = {
 
 // Screenshots of the live sites, keyed by project URL so all languages share them.
 export const screenshots: Record<string, string> = {
-  "https://www.aorustale.com/": "/projects/aorus-home.jpg",
+  ...(aorusUrl ? { [aorusUrl]: "/projects/aorus-home.jpg" } : {}),
   "https://stark-snowy.vercel.app/": "/projects/stark-home.jpg",
   "https://draft-pink.vercel.app": "/projects/draft-home.jpg",
 }
 
 // Stable URL slugs, in the same order as the project lists above.
-export const projectSlugs = ["gis", "aorus-tale", "stark", "draft", "coderstein-events"] as const
+export const projectSlugs = ["aorus-tale", "gis", "stark", "draft", "coderstein-events"] as const
 
 export type ProjectSlug = (typeof projectSlugs)[number]
 
@@ -586,14 +587,14 @@ export const showcase: Record<SiteLanguage, Record<ProjectSlug, ProjectShowcase>
       diagramLabel:
         "Diagram: one order with two payment attempts. Before the fix, attempt 1 is declined, the order is cancelled and fulfilment refuses the approved attempt 2. After it, the order stays open and attempt 2 marks it paid and delivered.",
       steps: [
-        { group: "Before", text: "Attempt 1 is declined" },
-        { group: "Before", text: "Order cancelled" },
-        { group: "Before", text: "Attempt 2 is approved" },
-        { group: "Before", text: "Fulfilment refuses: paid, nothing delivered" },
-        { group: "After", text: "Attempt 1 is declined" },
-        { group: "After", text: "Order stays open" },
-        { group: "After", text: "Attempt 2 is approved" },
-        { group: "After", text: "Order marked paid and delivered" },
+        { group: "The payment bug, before the fix", text: "Attempt 1 is declined" },
+        { group: "The payment bug, before the fix", text: "Order cancelled" },
+        { group: "The payment bug, before the fix", text: "Attempt 2 is approved" },
+        { group: "The payment bug, before the fix", text: "Fulfilment refuses: paid, nothing delivered" },
+        { group: "After the fix", text: "Attempt 1 is declined" },
+        { group: "After the fix", text: "Order stays open" },
+        { group: "After the fix", text: "Attempt 2 is approved" },
+        { group: "After the fix", text: "Order marked paid and delivered" },
       ],
       shots: [
         {
@@ -682,14 +683,14 @@ export const showcase: Record<SiteLanguage, Record<ProjectSlug, ProjectShowcase>
       diagramLabel:
         "Diagrama: uma encomenda com duas tentativas de pagamento. Antes da correção, a tentativa 1 é recusada, a encomenda é cancelada e o cumprimento recusa a tentativa 2, que foi aprovada. Depois da correção, a encomenda continua aberta e a tentativa 2 marca-a como paga e entregue.",
       steps: [
-        { group: "Antes", text: "Tentativa 1 recusada" },
-        { group: "Antes", text: "Encomenda cancelada" },
-        { group: "Antes", text: "Tentativa 2 aprovada" },
-        { group: "Antes", text: "O cumprimento recusa: pago, nada entregue" },
-        { group: "Depois", text: "Tentativa 1 recusada" },
-        { group: "Depois", text: "A encomenda continua aberta" },
-        { group: "Depois", text: "Tentativa 2 aprovada" },
-        { group: "Depois", text: "Encomenda marcada como paga e entregue" },
+        { group: "O erro de pagamento, antes da correção", text: "Tentativa 1 recusada" },
+        { group: "O erro de pagamento, antes da correção", text: "Encomenda cancelada" },
+        { group: "O erro de pagamento, antes da correção", text: "Tentativa 2 aprovada" },
+        { group: "O erro de pagamento, antes da correção", text: "O cumprimento recusa: pago, nada entregue" },
+        { group: "Depois da correção", text: "Tentativa 1 recusada" },
+        { group: "Depois da correção", text: "A encomenda continua aberta" },
+        { group: "Depois da correção", text: "Tentativa 2 aprovada" },
+        { group: "Depois da correção", text: "Encomenda marcada como paga e entregue" },
       ],
       shots: [
         {
@@ -778,14 +779,14 @@ export const showcase: Record<SiteLanguage, Record<ProjectSlug, ProjectShowcase>
       diagramLabel:
         "Diagrama: un pedido con dos intentos de pago. Antes de la corrección, el intento 1 se rechaza, el pedido se cancela y el cumplimiento se niega a actuar cuando el intento 2 se aprueba. Después de la corrección, el pedido sigue abierto y el intento 2 lo marca como pagado y entregado.",
       steps: [
-        { group: "Antes", text: "Intento 1 rechazado" },
-        { group: "Antes", text: "Pedido cancelado" },
-        { group: "Antes", text: "Intento 2 aprobado" },
-        { group: "Antes", text: "El cumplimiento se niega: pagado, nada entregado" },
-        { group: "Después", text: "Intento 1 rechazado" },
-        { group: "Después", text: "El pedido sigue abierto" },
-        { group: "Después", text: "Intento 2 aprobado" },
-        { group: "Después", text: "Pedido marcado como pagado y entregado" },
+        { group: "El error de pago, antes de la corrección", text: "Intento 1 rechazado" },
+        { group: "El error de pago, antes de la corrección", text: "Pedido cancelado" },
+        { group: "El error de pago, antes de la corrección", text: "Intento 2 aprobado" },
+        { group: "El error de pago, antes de la corrección", text: "El cumplimiento se niega: pagado, nada entregado" },
+        { group: "Después de la corrección", text: "Intento 1 rechazado" },
+        { group: "Después de la corrección", text: "El pedido sigue abierto" },
+        { group: "Después de la corrección", text: "Intento 2 aprobado" },
+        { group: "Después de la corrección", text: "Pedido marcado como pagado y entregado" },
       ],
       shots: [
         {

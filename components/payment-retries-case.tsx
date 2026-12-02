@@ -230,7 +230,7 @@ function Section({ title, children }: { title: string; children: ReactNode }) {
 function Flow({ label, steps, ok }: { label: string; steps: string[]; ok: boolean }) {
   return (
     <div>
-      <div className="mb-3 font-mono text-xs uppercase tracking-widest text-muted-foreground">
+      <div className="mb-3 text-sm font-medium text-foreground">
         {label}
       </div>
       <ol className="grid grid-cols-1 gap-2 sm:grid-cols-4">
@@ -249,7 +249,7 @@ function Flow({ label, steps, ok }: { label: string; steps: string[]; ok: boolea
               }
             >
               <span className="mb-1 block font-mono text-xs text-muted-foreground">
-                {String(i + 1).padStart(2, "0")}
+                {i + 1}.
               </span>
               {step}
             </li>
@@ -267,7 +267,7 @@ export function PaymentRetriesCase() {
   return (
     <>
       <SiteHeader />
-      <main>
+      <main id="main">
         <article className="mx-auto max-w-2xl px-4 py-14 sm:px-6 md:py-20">
           <Link
             href={href("/#projects")}

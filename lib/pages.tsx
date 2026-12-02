@@ -1,6 +1,8 @@
 import type { Metadata } from "next"
 import { notFound } from "next/navigation"
+import { AorusCase } from "@/components/aorus-case"
 import { Footer } from "@/components/footer"
+import { aorusCasePath, caseDraft } from "@/lib/aorus-case"
 import { Hero } from "@/components/hero"
 import { PaymentRetriesCase } from "@/components/payment-retries-case"
 import { ProjectPage } from "@/components/project-page"
@@ -30,7 +32,7 @@ export const homeMetadata = (language: SiteLanguage): Metadata =>
 
 export function HomePage({ language }: { language: SiteLanguage }) {
   return (
-    <main className="min-h-screen">
+    <main id="main" className="min-h-screen">
       <JsonLd
         data={{
           "@context": "https://schema.org",
@@ -73,6 +75,41 @@ export function CasePage({ language }: { language: SiteLanguage }) {
         }}
       />
       <PaymentRetriesCase />
+    </>
+  )
+}
+
+const aorusCaseTitle = "Aorus Tale: the site I build and run for a private game server"
+const aorusCaseDescription =
+  "A case study on running a game community site in production: one Next.js codebase for visitors, players and staff, Supabase for site data, the game's SQL Server reached only through a signed bridge on a VPS, and what each decision cost."
+
+export const aorusCaseMetadata = (language: SiteLanguage): Metadata => ({
+  ...pageMetadata({
+    language,
+    path: aorusCasePath,
+    title: `${aorusCaseTitle} | ${siteName}`,
+    description: aorusCaseDescription,
+    type: "article",
+  }),
+  // Kept out of search until every TODO on the page is answered.
+  ...(caseDraft ? { robots: { index: false, follow: true } } : {}),
+})
+
+export function AorusCasePage({ language }: { language: SiteLanguage }) {
+  return (
+    <>
+      <JsonLd
+        data={{
+          "@context": "https://schema.org",
+          "@type": "TechArticle",
+          headline: aorusCaseTitle,
+          description: aorusCaseDescription,
+          url: abs(language, aorusCasePath),
+          inLanguage: "en",
+          author: { "@id": person["@id"] },
+        }}
+      />
+      <AorusCase />
     </>
   )
 }

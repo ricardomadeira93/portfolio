@@ -1,4 +1,5 @@
 import type { MetadataRoute } from "next"
+import { aorusCasePath, caseDraft } from "@/lib/aorus-case"
 import { projectSlugs } from "@/lib/projects"
 import { caseStudy, languages, localePath, siteUrl } from "@/lib/site"
 
@@ -12,6 +13,8 @@ export default function sitemap(): MetadataRoute.Sitemap {
       priority: 0.7,
     })),
     { path: caseStudy.path, changeFrequency: "yearly" as const, priority: 0.6 },
+    // Left out while the case study still has open TODOs (it is noindex too).
+    ...(caseDraft ? [] : [{ path: aorusCasePath, changeFrequency: "monthly" as const, priority: 0.8 }]),
   ]
 
   return pages.flatMap(({ path, changeFrequency, priority }) =>

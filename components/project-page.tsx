@@ -25,7 +25,7 @@ export function ProjectPage({ slug }: { slug: string }) {
   return (
     <>
       <SiteHeader />
-      <main>
+      <main id="main">
         <article className="mx-auto max-w-3xl px-4 py-14 sm:px-6 md:py-20">
           <Link
             href={href("/#projects")}

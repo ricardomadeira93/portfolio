@@ -148,7 +148,7 @@ export function ProjectRow({
               {project.tags.map((tag) => (
                 <li
                   key={tag}
-                  className="border border-border px-2 py-1 font-mono text-xs text-muted-foreground transition-colors hover:border-accent/50 hover:text-foreground"
+                  className="border border-border px-2 py-1 font-mono text-xs text-muted-foreground"
                 >
                   {tag}
                 </li>
