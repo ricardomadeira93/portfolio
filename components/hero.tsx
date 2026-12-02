@@ -35,6 +35,12 @@ const translations = {
 
 const employers = ["Winning", "Betacode", "CoderStein"]
 
+// Company pages on LinkedIn. CoderStein has no link on purpose.
+const employerLinks: Record<string, string> = {
+  Winning: "https://www.linkedin.com/company/winningconsulting",
+  Betacode: "https://www.linkedin.com/company/betacodetech",
+}
+
 const columns = [
   {
     label: { en: "Domains", "pt-PT": "Áreas", es: "Áreas" },
@@ -127,7 +133,19 @@ export function Hero() {
               <dt className="mb-2 text-sm font-medium text-muted-foreground">{column.label[language]}</dt>
               {column.items[language].map((item) => (
                 <dd key={item} className="text-base leading-relaxed text-foreground">
-                  {item}
+                  {employerLinks[item] ? (
+                    <a
+                      href={employerLinks[item]}
+                      target="_blank"
+                      rel="noreferrer"
+                      className="underline decoration-border underline-offset-4 transition-colors duration-300 hover:text-accent hover:decoration-accent"
+                    >
+                      {item} <span aria-hidden="true">↗</span>
+                      <span className="sr-only"> (LinkedIn)</span>
+                    </a>
+                  ) : (
+                    item
+                  )}
                 </dd>
               ))}
             </div>
