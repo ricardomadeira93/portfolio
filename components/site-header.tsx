@@ -1,14 +1,13 @@
 "use client"
 
 import Link from "next/link"
-import { aorusCasePath } from "@/lib/aorus-case"
 import { useLanguage } from "./language-provider"
 import { LanguageSwitcher } from "./language-switcher"
 import { ThemeToggle } from "./theme-toggle"
 
 const links = {
   projects: { en: "Projects", "pt-PT": "Projetos", es: "Proyectos" },
-  caseStudy: { en: "Case study", "pt-PT": "Caso de estudo", es: "Caso de estudio" },
+  caseStudies: { en: "Case studies", "pt-PT": "Casos de estudo", es: "Casos de estudio" },
   contact: { en: "Contact", "pt-PT": "Contacto", es: "Contacto" },
   skip: { en: "Skip to content", "pt-PT": "Saltar para o conteúdo", es: "Saltar al contenido" },
 }
@@ -43,8 +42,8 @@ export function SiteHeader() {
             <Link href={href("/#projects")} className={navLink + " hidden md:flex"}>
               {links.projects[language]}
             </Link>
-            <Link href={href(aorusCasePath)} className={navLink + " hidden md:flex"}>
-              {links.caseStudy[language]}
+            <Link href={href("/case-studies")} className={navLink + " hidden md:flex"}>
+              {links.caseStudies[language]}
             </Link>
             <Link href={href("/#contact")} className={navLink + " flex"}>
               {links.contact[language]}

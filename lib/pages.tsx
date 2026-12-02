@@ -1,6 +1,7 @@
 import type { Metadata } from "next"
 import { notFound } from "next/navigation"
 import { AorusCase } from "@/components/aorus-case"
+import { CaseStudiesIndex } from "@/components/case-studies-index"
 import { Footer } from "@/components/footer"
 import { aorusCasePath, caseDraft } from "@/lib/aorus-case"
 import { Hero } from "@/components/hero"
@@ -48,6 +49,46 @@ export function HomePage({ language }: { language: SiteLanguage }) {
       <Projects />
       <Footer />
     </main>
+  )
+}
+
+export const caseStudiesPath = "/case-studies"
+
+const caseStudiesTitle: Record<SiteLanguage, string> = {
+  en: "Case studies",
+  "pt-PT": "Casos de estudo",
+  es: "Casos de estudio",
+}
+const caseStudiesDescription: Record<SiteLanguage, string> = {
+  en: "Case studies of real production work by Ricardo Madeira: what was built, what each decision cost, and what broke.",
+  "pt-PT":
+    "Casos de estudo de trabalho real em produção de Ricardo Madeira: o que foi construído, quanto custou cada decisão e o que falhou.",
+  es: "Casos de estudio de trabajo real en producción de Ricardo Madeira: qué se construyó, cuánto costó cada decisión y qué falló.",
+}
+
+export const caseStudiesMetadata = (language: SiteLanguage): Metadata =>
+  pageMetadata({
+    language,
+    path: caseStudiesPath,
+    title: `${caseStudiesTitle[language]} | ${siteName}`,
+    description: caseStudiesDescription[language],
+    type: "website",
+  })
+
+export function CaseStudiesPage({ language }: { language: SiteLanguage }) {
+  return (
+    <>
+      <JsonLd
+        data={{
+          "@context": "https://schema.org",
+          "@type": "CollectionPage",
+          name: caseStudiesTitle[language],
+          url: abs(language, caseStudiesPath),
+          inLanguage: language,
+        }}
+      />
+      <CaseStudiesIndex />
+    </>
   )
 }
 
