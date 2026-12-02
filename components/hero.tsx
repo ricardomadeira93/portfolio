@@ -35,6 +35,18 @@ const translations = {
 
 const employers = ["Winning", "Betacode", "CoderStein"]
 
+// Only tools used in real work: the project entries in lib/projects.ts and the
+// toolkit in the vault note Engineering/tech-stack.md.
+const stack = [
+  "React, Next.js, TypeScript",
+  "Tailwind CSS, Vite, Astro",
+  "Node.js, Python, FastAPI, .NET",
+  "PostgreSQL, PostGIS, SQL Server, Supabase",
+  "LangChain, Ollama, ChromaDB, Pinecone",
+  "GeoServer, Docker, Vercel, Azure DevOps",
+  "Vitest, Playwright, Jest, xUnit",
+]
+
 // Company pages on LinkedIn. CoderStein has no link on purpose.
 const employerLinks: Record<string, string> = {
   Winning: "https://www.linkedin.com/company/winningconsulting",
@@ -56,11 +68,7 @@ const columns = [
   },
   {
     label: { en: "Stack", "pt-PT": "Stack", es: "Stack" },
-    items: {
-      en: ["React, Next.js, TypeScript", "Python, FastAPI, .NET", "PostgreSQL, SQL Server"],
-      "pt-PT": ["React, Next.js, TypeScript", "Python, FastAPI, .NET", "PostgreSQL, SQL Server"],
-      es: ["React, Next.js, TypeScript", "Python, FastAPI, .NET", "PostgreSQL, SQL Server"],
-    },
+    items: { en: stack, "pt-PT": stack, es: stack },
   },
 ] as const
 
