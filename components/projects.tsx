@@ -1,8 +1,9 @@
 "use client"
 
-import { highlights, projects, projectSlugs, screenshots } from "@/lib/projects"
+import { highlights, projects, projectSlugs, showcase } from "@/lib/projects"
 import { useLanguage } from "./language-provider"
-import { SystemModule } from "./system-module"
+import { ProjectRow } from "./project-row"
+import "./project-rows.css"
 
 export const translations = {
   title: {
@@ -30,15 +31,29 @@ export const translations = {
     "pt-PT": "Ver projeto",
     es: "Ver proyecto",
   },
+  site: {
+    en: "Site",
+    "pt-PT": "Site",
+    es: "Sitio",
+  },
+  diagram: {
+    en: "Diagram",
+    "pt-PT": "Diagrama",
+    es: "Diagrama",
+  },
 }
-
-// The current role spans the full width; the other four sit in a 2x2 grid.
-const layout = ["lg:col-span-2"]
 
 export function Projects() {
   const { language, href } = useLanguage()
   const t = translations
   const list = projects[language]
+  const labels = {
+    site: t.site[language],
+    diagram: t.diagram[language],
+    details: t.details[language],
+    caseStudy: t.caseStudy[language],
+    viewProject: t.viewProject[language],
+  }
 
   return (
     <section
@@ -52,21 +67,24 @@ export function Projects() {
         <div className="mt-4 h-px w-24 bg-accent" />
       </div>
 
-      <div className="grid grid-cols-1 items-start gap-8 lg:grid-cols-2">
-        {list.map((project, index) => (
-          <div key={project.title} className={layout[index]}>
-            <SystemModule
-              {...project}
-              pageHref={href(`/projects/${projectSlugs[index]}`)}
+      <div className="space-y-16 md:space-y-24">
+        {list.map((project, index) => {
+          const slug = projectSlugs[index]
+          return (
+            <ProjectRow
+              key={slug}
+              slug={slug}
+              project={project}
+              showcase={showcase[language][slug]}
+              highlights={highlights[language][project.title] ?? []}
+              language={language}
+              labels={labels}
+              pageHref={href(`/projects/${slug}`)}
               caseHref={project.caseHref ? href(project.caseHref) : undefined}
-              image={project.url ? screenshots[project.url] : undefined}
-              highlights={highlights[language][project.title]}
-              detailsLabel={t.details[language]}
-              ctaLabel={t.viewProject[language]}
-              caseLabel={t.caseStudy[language]}
+              flip={index % 2 === 1}
             />
-          </div>
-        ))}
+          )
+        })}
       </div>
 
       <p className="mt-16 text-sm text-muted-foreground sm:text-right">

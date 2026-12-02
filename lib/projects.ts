@@ -532,6 +532,333 @@ export const projectSlugs = ["gis", "aorus-tale", "stark", "draft", "coderstein-
 
 export type ProjectSlug = (typeof projectSlugs)[number]
 
+// What the home page draws beside each project: a diagram, the steps it is
+// walked through, and screenshots of the live site where there is one. Every
+// step repeats a fact already in the project copy above or, for Aorus Tale,
+// the before and after flow of the payment retries case study.
+
+export type DiagramKind = "layers" | "flow" | "pipeline" | "draft" | "events"
+
+export interface ProjectStep {
+  group?: string
+  text: string
+}
+
+export interface ProjectShot {
+  src: string
+  label: string
+  alt: string
+}
+
+export interface ProjectShowcase {
+  diagram: DiagramKind
+  // Read out in place of the diagram, which is drawn as an image.
+  diagramLabel: string
+  steps: ProjectStep[]
+  shots?: ProjectShot[]
+}
+
+// Unaltered 1600x1000 captures in public/projects, shared by every language.
+const shotFiles = {
+  aorusHome: "/projects/aorus-home.jpg",
+  aorusForum: "/projects/aorus-forum.jpg",
+  aorusRankings: "/projects/aorus-rankings.jpg",
+  starkHome: "/projects/stark-home.jpg",
+  draftHome: "/projects/draft-home.jpg",
+  draftInspect: "/projects/draft-inspect.jpg",
+}
+
+export const showcase: Record<SiteLanguage, Record<ProjectSlug, ProjectShowcase>> = {
+  en: {
+    gis: {
+      diagram: "layers",
+      diagramLabel:
+        "Diagram: stacked map layers. Their order comes from the GeoServer layer group, is read through GetCapabilities and followed by the viewer. Each layer has a legend entry, and the map is framed for print.",
+      steps: [
+        { text: "Layer order comes from the GeoServer layer group" },
+        { text: "Search and filter map layers" },
+        { text: "Read dynamic legends" },
+        { text: "Generate documents for print" },
+      ],
+    },
+    "aorus-tale": {
+      diagram: "flow",
+      diagramLabel:
+        "Diagram: one order with two payment attempts. Before the fix, attempt 1 is declined, the order is cancelled and fulfilment refuses the approved attempt 2. After it, the order stays open and attempt 2 marks it paid and delivered.",
+      steps: [
+        { group: "Before", text: "Attempt 1 is declined" },
+        { group: "Before", text: "Order cancelled" },
+        { group: "Before", text: "Attempt 2 is approved" },
+        { group: "Before", text: "Fulfilment refuses: paid, nothing delivered" },
+        { group: "After", text: "Attempt 1 is declined" },
+        { group: "After", text: "Order stays open" },
+        { group: "After", text: "Attempt 2 is approved" },
+        { group: "After", text: "Order marked paid and delivered" },
+      ],
+      shots: [
+        {
+          src: shotFiles.aorusHome,
+          label: "Home",
+          alt: "Screenshot of the Aorus Tale home page, in Portuguese, with the game's title art and a button to start playing.",
+        },
+        {
+          src: shotFiles.aorusForum,
+          label: "Forum",
+          alt: "Screenshot of the Aorus Tale forum, in Portuguese: announcement and community categories beside a server status panel.",
+        },
+        {
+          src: shotFiles.aorusRankings,
+          label: "Rankings",
+          alt: "Screenshot of the Aorus Tale rankings page, in Portuguese, with ranking and class filters.",
+        },
+      ],
+    },
+    stark: {
+      diagram: "pipeline",
+      diagramLabel:
+        "Diagram: a query goes to semantic search over ChromaDB embeddings and to BM25, both feed a cross-encoder reranker, and the result goes to local inference through Ollama.",
+      steps: [
+        { text: "Query over private files" },
+        { text: "Semantic search and BM25" },
+        { text: "Cross-encoder reranker" },
+        { text: "Local inference through Ollama" },
+      ],
+      shots: [
+        {
+          src: shotFiles.starkHome,
+          label: "Landing page",
+          alt: "Screenshot of the STARK landing page: a headline beside a panel with an example question, its answer and the two source passages it cites.",
+        },
+      ],
+    },
+    draft: {
+      diagram: "draft",
+      diagramLabel:
+        "Diagram: a questionnaire is answered from a company knowledge base. Questions go to vector search over Pinecone embeddings, LangChain generates the answers, with Groq in production and Ollama locally.",
+      steps: [
+        { text: "RFPs and security questionnaires" },
+        { text: "Document retrieval: embeddings and vector search" },
+        { text: "Answer generation with LangChain" },
+        { text: "Groq in production, Ollama locally" },
+      ],
+      shots: [
+        {
+          src: shotFiles.draftHome,
+          label: "Landing page",
+          alt: "Screenshot of the Draft landing page, with its headline and an Open workspace button.",
+        },
+        {
+          src: shotFiles.draftInspect,
+          label: "Answer Inspector",
+          alt: "Screenshot of Draft's Answer Inspector screen: a question field and a Run button, with the workspace navigation on the left.",
+        },
+      ],
+    },
+    "coderstein-events": {
+      diagram: "events",
+      diagramLabel:
+        "Diagram: reusable components feed the production interfaces, LangChain features are wired into those interfaces, and Jest unit and end-to-end tests sit underneath.",
+      steps: [
+        { text: "Reusable React, Next.js and Astro components" },
+        { text: "LangChain features wired into production interfaces" },
+        { text: "Jest unit and end-to-end tests" },
+      ],
+    },
+  },
+  "pt-PT": {
+    gis: {
+      diagram: "layers",
+      diagramLabel:
+        "Diagrama: camadas de mapa sobrepostas. A ordem vem do grupo de camadas do GeoServer, é lida através do GetCapabilities e seguida pelo visualizador. Cada camada tem uma entrada na legenda e o mapa está enquadrado para impressão.",
+      steps: [
+        { text: "A ordem das camadas vem do grupo de camadas do GeoServer" },
+        { text: "Pesquisar e filtrar camadas" },
+        { text: "Ver legendas dinâmicas" },
+        { text: "Gerar documentos para impressão" },
+      ],
+    },
+    "aorus-tale": {
+      diagram: "flow",
+      diagramLabel:
+        "Diagrama: uma encomenda com duas tentativas de pagamento. Antes da correção, a tentativa 1 é recusada, a encomenda é cancelada e o cumprimento recusa a tentativa 2, que foi aprovada. Depois da correção, a encomenda continua aberta e a tentativa 2 marca-a como paga e entregue.",
+      steps: [
+        { group: "Antes", text: "Tentativa 1 recusada" },
+        { group: "Antes", text: "Encomenda cancelada" },
+        { group: "Antes", text: "Tentativa 2 aprovada" },
+        { group: "Antes", text: "O cumprimento recusa: pago, nada entregue" },
+        { group: "Depois", text: "Tentativa 1 recusada" },
+        { group: "Depois", text: "A encomenda continua aberta" },
+        { group: "Depois", text: "Tentativa 2 aprovada" },
+        { group: "Depois", text: "Encomenda marcada como paga e entregue" },
+      ],
+      shots: [
+        {
+          src: shotFiles.aorusHome,
+          label: "Início",
+          alt: "Captura de ecrã da página inicial do Aorus Tale, em português, com a arte do título do jogo e um botão para começar a jogar.",
+        },
+        {
+          src: shotFiles.aorusForum,
+          label: "Fórum",
+          alt: "Captura de ecrã do fórum do Aorus Tale, em português: categorias de anúncios e da comunidade ao lado de um painel com o estado do servidor.",
+        },
+        {
+          src: shotFiles.aorusRankings,
+          label: "Rankings",
+          alt: "Captura de ecrã da página de rankings do Aorus Tale, em português, com filtros por ranking e por classe.",
+        },
+      ],
+    },
+    stark: {
+      diagram: "pipeline",
+      diagramLabel:
+        "Diagrama: uma consulta segue para a pesquisa semântica sobre embeddings em ChromaDB e para o BM25, ambas alimentam um reranking com cross-encoder e o resultado segue para inferência local com Ollama.",
+      steps: [
+        { text: "Consulta sobre ficheiros privados" },
+        { text: "Pesquisa semântica e BM25" },
+        { text: "Reranking com cross-encoder" },
+        { text: "Inferência local com Ollama" },
+      ],
+      shots: [
+        {
+          src: shotFiles.starkHome,
+          label: "Página inicial",
+          alt: "Captura de ecrã da página inicial do STARK: um título ao lado de um painel com uma pergunta de exemplo, a resposta e as duas passagens de origem que cita.",
+        },
+      ],
+    },
+    draft: {
+      diagram: "draft",
+      diagramLabel:
+        "Diagrama: um questionário é respondido a partir de uma base de conhecimento da empresa. As perguntas seguem para pesquisa vetorial sobre embeddings no Pinecone e o LangChain gera as respostas, com Groq em produção e Ollama em local.",
+      steps: [
+        { text: "RFPs e questionários de segurança" },
+        { text: "Recuperação de documentos: embeddings e pesquisa vetorial" },
+        { text: "Geração de respostas com LangChain" },
+        { text: "Groq em produção, Ollama em local" },
+      ],
+      shots: [
+        {
+          src: shotFiles.draftHome,
+          label: "Página inicial",
+          alt: "Captura de ecrã da página inicial do Draft, com o título e um botão Open workspace.",
+        },
+        {
+          src: shotFiles.draftInspect,
+          label: "Answer Inspector",
+          alt: "Captura de ecrã da vista Answer Inspector do Draft: um campo de pergunta e um botão Run, com a navegação do espaço de trabalho à esquerda.",
+        },
+      ],
+    },
+    "coderstein-events": {
+      diagram: "events",
+      diagramLabel:
+        "Diagrama: componentes reutilizáveis alimentam as interfaces em produção, as funcionalidades LangChain estão integradas nessas interfaces e os testes unitários e end-to-end com Jest ficam por baixo.",
+      steps: [
+        { text: "Componentes reutilizáveis em React, Next.js e Astro" },
+        { text: "Funcionalidades LangChain integradas em interfaces em produção" },
+        { text: "Testes unitários e end-to-end com Jest" },
+      ],
+    },
+  },
+  es: {
+    gis: {
+      diagram: "layers",
+      diagramLabel:
+        "Diagrama: capas de mapa superpuestas. El orden viene del grupo de capas de GeoServer, se lee a través del GetCapabilities y el visor lo sigue. Cada capa tiene una entrada en la leyenda y el mapa está encuadrado para impresión.",
+      steps: [
+        { text: "El orden de las capas viene del grupo de capas de GeoServer" },
+        { text: "Buscar y filtrar capas" },
+        { text: "Ver leyendas dinámicas" },
+        { text: "Generar documentos para impresión" },
+      ],
+    },
+    "aorus-tale": {
+      diagram: "flow",
+      diagramLabel:
+        "Diagrama: un pedido con dos intentos de pago. Antes de la corrección, el intento 1 se rechaza, el pedido se cancela y el cumplimiento se niega a actuar cuando el intento 2 se aprueba. Después de la corrección, el pedido sigue abierto y el intento 2 lo marca como pagado y entregado.",
+      steps: [
+        { group: "Antes", text: "Intento 1 rechazado" },
+        { group: "Antes", text: "Pedido cancelado" },
+        { group: "Antes", text: "Intento 2 aprobado" },
+        { group: "Antes", text: "El cumplimiento se niega: pagado, nada entregado" },
+        { group: "Después", text: "Intento 1 rechazado" },
+        { group: "Después", text: "El pedido sigue abierto" },
+        { group: "Después", text: "Intento 2 aprobado" },
+        { group: "Después", text: "Pedido marcado como pagado y entregado" },
+      ],
+      shots: [
+        {
+          src: shotFiles.aorusHome,
+          label: "Inicio",
+          alt: "Captura de pantalla de la página de inicio de Aorus Tale, en portugués, con el arte del título del juego y un botón para empezar a jugar.",
+        },
+        {
+          src: shotFiles.aorusForum,
+          label: "Foro",
+          alt: "Captura de pantalla del foro de Aorus Tale, en portugués: categorías de anuncios y de la comunidad junto a un panel con el estado del servidor.",
+        },
+        {
+          src: shotFiles.aorusRankings,
+          label: "Rankings",
+          alt: "Captura de pantalla de la página de rankings de Aorus Tale, en portugués, con filtros por ranking y por clase.",
+        },
+      ],
+    },
+    stark: {
+      diagram: "pipeline",
+      diagramLabel:
+        "Diagrama: una consulta va a la búsqueda semántica sobre embeddings en ChromaDB y a BM25, ambas alimentan un reranking con cross-encoder y el resultado va a la inferencia local con Ollama.",
+      steps: [
+        { text: "Consulta sobre archivos privados" },
+        { text: "Búsqueda semántica y BM25" },
+        { text: "Reranking con cross-encoder" },
+        { text: "Inferencia local con Ollama" },
+      ],
+      shots: [
+        {
+          src: shotFiles.starkHome,
+          label: "Página de inicio",
+          alt: "Captura de pantalla de la página de inicio de STARK: un titular junto a un panel con una pregunta de ejemplo, su respuesta y los dos pasajes de origen que cita.",
+        },
+      ],
+    },
+    draft: {
+      diagram: "draft",
+      diagramLabel:
+        "Diagrama: un cuestionario se responde a partir de una base de conocimiento de la empresa. Las preguntas van a la búsqueda vectorial sobre embeddings en Pinecone y LangChain genera las respuestas, con Groq en producción y Ollama en local.",
+      steps: [
+        { text: "RFP y cuestionarios de seguridad" },
+        { text: "Recuperación de documentos: embeddings y búsqueda vectorial" },
+        { text: "Generación de respuestas con LangChain" },
+        { text: "Groq en producción, Ollama en local" },
+      ],
+      shots: [
+        {
+          src: shotFiles.draftHome,
+          label: "Página de inicio",
+          alt: "Captura de pantalla de la página de inicio de Draft, con su titular y un botón Open workspace.",
+        },
+        {
+          src: shotFiles.draftInspect,
+          label: "Answer Inspector",
+          alt: "Captura de pantalla de la vista Answer Inspector de Draft: un campo de pregunta y un botón Run, con la navegación del espacio de trabajo a la izquierda.",
+        },
+      ],
+    },
+    "coderstein-events": {
+      diagram: "events",
+      diagramLabel:
+        "Diagrama: componentes reutilizables alimentan las interfaces en producción, las funcionalidades LangChain están integradas en esas interfaces y las pruebas unitarias y end-to-end con Jest quedan debajo.",
+      steps: [
+        { text: "Componentes reutilizables en React, Next.js y Astro" },
+        { text: "Funcionalidades LangChain integradas en interfaces en producción" },
+        { text: "Pruebas unitarias y end-to-end con Jest" },
+      ],
+    },
+  },
+}
+
 export function getProject(language: SiteLanguage, slug: string) {
   const index = projectSlugs.indexOf(slug as ProjectSlug)
   if (index === -1) return null
