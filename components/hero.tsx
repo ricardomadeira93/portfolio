@@ -20,11 +20,7 @@ const translations = {
       "Full stack developer com quatro anos a construir aplicações web em produção. React, Next.js e TypeScript no frontend; Python, FastAPI e .NET no backend. Entreguei pipelines RAG e funcionalidades de LLM, um portal geoespacial para a administração pública e sistemas de pagamentos e backoffice.",
     es: "Full stack developer con cuatro años construyendo aplicaciones web en producción. React, Next.js y TypeScript en el frontend; Python, FastAPI y .NET en el backend. He entregado pipelines RAG y funcionalidades de LLM, un portal geoespacial para la administración pública y sistemas de pagos y backoffice.",
   },
-  available: {
-    en: "Open to new projects.",
-    "pt-PT": "Disponível para novos projetos.",
-    es: "Disponible para nuevos proyectos.",
-  },
+
   email: {
     en: "Email me",
     "pt-PT": "Enviar e-mail",
@@ -92,11 +88,7 @@ export function Hero() {
           </p>
 
           <div className="enter mt-8" style={{ ["--d" as string]: "240ms" }}>
-            <p className="flex items-center gap-2 text-sm font-medium text-foreground">
-              <span aria-hidden="true" className="h-2 w-2 rounded-full bg-[oklch(0.62_0.15_150)]" />
-              {t.available[language]}
-            </p>
-            <div className="mt-4 flex flex-wrap items-center gap-x-6 gap-y-3">
+            <div className="flex flex-wrap items-center gap-x-6 gap-y-3">
               <a
                 href="#projects"
                 className="inline-flex min-h-11 items-center border border-foreground bg-foreground px-5 text-base text-background transition-colors duration-300 hover:border-accent hover:bg-accent hover:text-accent-foreground"
