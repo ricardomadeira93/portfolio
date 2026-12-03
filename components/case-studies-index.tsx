@@ -1,5 +1,12 @@
 "use client";
 
+import {
+  Browser,
+  Bug,
+  Clock,
+  CreditCard,
+  type Icon,
+} from "@phosphor-icons/react";
 import Image from "next/image";
 import Link from "next/link";
 import { useState } from "react";
@@ -15,6 +22,11 @@ import { SiteHeader } from "./site-header";
 // Categories. A study can sit in more than one; the card shows all of them.
 // The GIS case study adds "geospatial" once it is published.
 type Category = "web" | "payments";
+// Neutral icons: colour on this site is reserved for the stack logos.
+const categoryIcon: Record<Category, Icon> = {
+  web: Browser,
+  payments: CreditCard,
+};
 const categories: Record<Category, Record<"en" | "pt-PT" | "es", string>> = {
   web: { en: "Web platform", "pt-PT": "Plataforma web", es: "Plataforma web" },
   payments: { en: "Payments", "pt-PT": "Pagamentos", es: "Pagos" },
@@ -77,6 +89,7 @@ function Card({
   visual,
   lang,
   tags,
+  metaIcon: MetaIcon,
 }: {
   href: string;
   title: string;
@@ -86,6 +99,7 @@ function Card({
   visual: React.ReactNode;
   lang?: string;
   tags: Category[];
+  metaIcon: Icon;
 }) {
   const { language } = useLanguage();
   return (
@@ -106,7 +120,15 @@ function Card({
         <p className="mt-3 text-base leading-relaxed text-muted-foreground">
           {line}
         </p>
-        <p className="mt-4 text-sm text-muted-foreground">{meta}</p>
+        <p className="mt-4 flex items-center gap-1.5 text-sm text-muted-foreground">
+          <MetaIcon
+            size={16}
+            weight="duotone"
+            aria-hidden="true"
+            className="shrink-0"
+          />
+          {meta}
+        </p>
         {note && <p className="mt-1 text-sm text-muted-foreground">{note}</p>}
         <div className="mt-auto flex flex-wrap items-end justify-between gap-x-4 gap-y-2 pt-4">
           <span className="inline-flex min-h-11 items-center gap-2 text-sm font-medium text-foreground group-hover:text-accent">
@@ -125,8 +147,12 @@ function Card({
             {tags.map((tag) => (
               <li
                 key={tag}
-                className="border border-border px-2 py-0.5 text-xs text-muted-foreground"
+                className="inline-flex items-center gap-1 border border-border px-2 py-0.5 text-xs text-muted-foreground"
               >
+                {(() => {
+                  const I = categoryIcon[tag];
+                  return <I size={14} weight="duotone" aria-hidden="true" />;
+                })()}
                 {categories[tag][language]}
               </li>
             ))}
@@ -167,8 +193,13 @@ export function CaseStudiesIndex() {
                 type="button"
                 onClick={() => setFilter(f)}
                 aria-pressed={filter === f}
-                className="inline-flex min-h-11 items-center border border-border-strong px-4 text-sm text-muted-foreground transition-colors hover:border-accent hover:text-foreground aria-pressed:border-foreground aria-pressed:bg-foreground aria-pressed:text-background"
+                className="inline-flex min-h-11 items-center gap-2 border border-border-strong px-4 text-sm text-muted-foreground transition-colors hover:border-accent hover:text-foreground aria-pressed:border-foreground aria-pressed:bg-foreground aria-pressed:text-background"
               >
+                {f !== "all" &&
+                  (() => {
+                    const I = categoryIcon[f];
+                    return <I size={20} weight="duotone" aria-hidden="true" />;
+                  })()}
                 {f === "all" ? t.all[language] : categories[f][language]}
               </button>
             ))}
@@ -178,6 +209,7 @@ export function CaseStudiesIndex() {
             {show(["web", "payments"]) && (
               <Card
                 tags={["web", "payments"]}
+                metaIcon={Clock}
                 href={href(aorusCasePath)}
                 title="Aorus Tale: the site I build and run for a private game server"
                 lang="en"
@@ -199,6 +231,7 @@ export function CaseStudiesIndex() {
             {show(["payments"]) && (
               <Card
                 tags={["payments"]}
+                metaIcon={Bug}
                 href={href(caseStudy.path)}
                 title={caseStudy.title[language]}
                 line={caseStudy.description[language]}

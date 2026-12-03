@@ -2,6 +2,7 @@
 
 import { contactLinks } from "@/lib/contact"
 import { useLanguage } from "./language-provider"
+import { TechName } from "./tech-logo"
 
 const translations = {
   role: {
@@ -141,7 +142,13 @@ export function Hero() {
               <dt className="mb-2 text-sm font-medium text-muted-foreground">{column.label[language]}</dt>
               {column.items[language].map((item) => (
                 <dd key={item} className="text-base leading-relaxed text-foreground">
-                  {employerLinks[item] ? (
+                  {column.label.en === "Stack" ? (
+                    <span className="flex flex-wrap gap-x-3 gap-y-0.5">
+                      {item.split(", ").map((tool) => (
+                        <TechName key={tool} name={tool} size={15} />
+                      ))}
+                    </span>
+                  ) : employerLinks[item] ? (
                     <a
                       href={employerLinks[item]}
                       target="_blank"

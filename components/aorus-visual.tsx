@@ -3,7 +3,9 @@
 import { useEffect, useRef, useState, type ReactNode } from "react"
 import { aorusUrl, disclosure } from "@/lib/aorus-case"
 import { Architecture, shots } from "./aorus-shared"
+import { WarningOctagon } from "@phosphor-icons/react"
 import { ImageZoom } from "./image-zoom"
+import { TechName } from "./tech-logo"
 
 // The visual version of the Aorus Tale case study: the same facts as the full
 // version (components/aorus-case.tsx, where each one has its source), cut to
@@ -286,7 +288,7 @@ export function AorusVisual({ onFull }: { onFull: () => void }) {
           <ul className="flex flex-wrap gap-1.5">
             {["Next.js 16", "TypeScript", "Supabase", "SQL Server", "Node", "Mercado Pago", "Vercel"].map((t) => (
               <li key={t} className="border border-border px-2 py-0.5 font-mono text-xs text-muted-foreground">
-                {t}
+                <TechName name={t} />
               </li>
             ))}
           </ul>
@@ -339,8 +341,13 @@ export function AorusVisual({ onFull }: { onFull: () => void }) {
       <H2>What broke</H2>
       <ol className="mt-6 border-l border-border-strong">
         {broke.map((b) => (
-          <li key={b.what} className="relative pl-6">
-            <span aria-hidden="true" className="absolute -left-[5px] top-[1.35rem] h-2.5 w-2.5 rounded-full border border-border-strong bg-background" />
+          <li key={b.what} className="relative pl-7">
+            <span
+              aria-hidden="true"
+              className="absolute -left-[11px] top-[0.95rem] flex h-[22px] w-[22px] items-center justify-center bg-background text-muted-foreground"
+            >
+              <WarningOctagon size={20} weight="duotone" />
+            </span>
             <details className="group">
               <summary className="group/row -mx-3 flex cursor-pointer list-none items-center gap-4 px-3 py-3 transition-colors hover:bg-surface-elevated [&::-webkit-details-marker]:hidden">
                 <span className="grid flex-1 grid-cols-1 gap-0.5 sm:grid-cols-[7rem_1fr] sm:gap-4">

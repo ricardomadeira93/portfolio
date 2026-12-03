@@ -1,5 +1,6 @@
 "use client"
 
+import { EnvelopeSimple, GithubLogo, LinkedinLogo, type Icon } from "@phosphor-icons/react"
 import { contactLinks as links } from "@/lib/contact"
 import { useLanguage } from "./language-provider"
 
@@ -21,6 +22,9 @@ const translations = {
     es: "© 2026 Ricardo Madeira",
   },
 }
+
+// Neutral icons: colour on this site is reserved for the stack logos.
+const contactIcon: Record<string, Icon> = { GitHub: GithubLogo, LinkedIn: LinkedinLogo, Email: EnvelopeSimple }
 
 // Static on purpose: it used to fade in on scroll, which left it invisible
 // without scripts. The email row shows the address so it can be copied.
@@ -46,6 +50,7 @@ export function Footer() {
             {links.map((link) => {
               const external = link.href.startsWith("http")
               const mail = link.href.startsWith("mailto:")
+              const ContactIcon = contactIcon[link.label]
               return (
                 <a
                   key={link.label}
@@ -54,13 +59,23 @@ export function Footer() {
                   rel={external ? "noreferrer" : undefined}
                   className="group flex items-center justify-between gap-4 border-b border-border py-4 text-xl transition-colors duration-300 hover:border-accent hover:text-accent"
                 >
-                  <span>
-                    {link.label}
-                    {mail && (
-                      <span className="mt-1 block break-all text-base text-muted-foreground group-hover:text-accent">
-                        {link.href.replace("mailto:", "")}
-                      </span>
+                  <span className="flex items-start gap-3">
+                    {ContactIcon && (
+                      <ContactIcon
+                        size={24}
+                        weight="duotone"
+                        aria-hidden="true"
+                        className="mt-0.5 shrink-0 text-muted-foreground group-hover:text-accent"
+                      />
                     )}
+                    <span>
+                      {link.label}
+                      {mail && (
+                        <span className="mt-1 block break-all text-base text-muted-foreground group-hover:text-accent">
+                          {link.href.replace("mailto:", "")}
+                        </span>
+                      )}
+                    </span>
                   </span>
                   <span
                     aria-hidden="true"

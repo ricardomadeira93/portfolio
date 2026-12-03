@@ -7,6 +7,7 @@ import { Footer } from "./footer"
 import { useLanguage } from "./language-provider"
 import { translations } from "./projects"
 import { SiteHeader } from "./site-header"
+import { TechName } from "./tech-logo"
 
 const back = {
   en: "Back to the portfolio",
@@ -43,7 +44,7 @@ export function ProjectPage({ slug }: { slug: string }) {
           <ul className="mt-6 flex flex-wrap gap-2">
             {project.tags.map((tag) => (
               <li key={tag} className="border border-border px-2 py-1 font-mono text-xs text-muted-foreground">
-                {tag}
+                <TechName name={tag} />
               </li>
             ))}
           </ul>

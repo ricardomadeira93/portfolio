@@ -6,6 +6,7 @@ import type { Project, ProjectShowcase } from "@/lib/projects"
 import type { SiteLanguage } from "@/lib/site"
 import { cn } from "@/lib/utils"
 import { ProjectDiagram } from "./project-diagrams"
+import { TechName } from "./tech-logo"
 
 export interface ProjectRowLabels {
   site: string
@@ -150,7 +151,7 @@ export function ProjectRow({
                   key={tag}
                   className="border border-border px-2 py-1 font-mono text-xs text-muted-foreground"
                 >
-                  {tag}
+                  <TechName name={tag} />
                 </li>
               ))}
             </ul>
