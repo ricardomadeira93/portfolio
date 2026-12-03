@@ -5,16 +5,11 @@ import { contactLinks as links } from "@/lib/contact"
 import { useLanguage } from "./language-provider"
 
 const translations = {
+  // Read out only: the section has no visible heading, just the contact rows.
   title: {
-    en: "Open to new projects.",
-    "pt-PT": "Disponível para novos projetos.",
-    es: "Disponible para nuevos proyectos.",
-  },
-  body: {
-    en: "Email is the quickest way to reach me. I answer in English, Portuguese or Spanish.",
-    "pt-PT":
-      "O e-mail é a forma mais rápida de me contactar. Respondo em português, inglês ou espanhol.",
-    es: "El correo es la forma más rápida de contactarme. Respondo en español, portugués o inglés.",
+    en: "Contact",
+    "pt-PT": "Contacto",
+    es: "Contacto",
   },
   rights: {
     en: "© 2026 Ricardo Madeira",
@@ -38,15 +33,9 @@ export function Footer() {
       className="scroll-mt-14 border-t border-border px-4 py-20 sm:px-6 md:px-12 md:py-24 lg:px-24"
     >
       <div className="mx-auto max-w-6xl">
-        <div className="grid grid-cols-1 gap-12 lg:grid-cols-2 lg:gap-24">
-          <div>
-            <h2 className="text-3xl font-medium leading-tight tracking-tight sm:text-4xl md:text-5xl">
-              {t.title[language]}
-            </h2>
-            <p className="mt-6 max-w-md text-base leading-relaxed text-muted-foreground">{t.body[language]}</p>
-          </div>
-
-          <nav className="flex flex-col justify-end" aria-label="Contact">
+        <h2 className="sr-only">{t.title[language]}</h2>
+        <div className="max-w-2xl">
+          <nav className="flex flex-col" aria-label={t.title[language]}>
             {links.map((link) => {
               const external = link.href.startsWith("http")
               const mail = link.href.startsWith("mailto:")
