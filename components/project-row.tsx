@@ -88,9 +88,9 @@ export function ProjectRow({
             )}
           >
             {shotCount > 0 && (
-              <div className="prow-tabs" role="group" aria-label={`${project.title}: ${labels.site}, ${labels.diagram}`}>
+              <div className="prow-tabs" role="group" aria-label={`${project.title}: ${showcase.standIn?.label ?? labels.site}, ${labels.diagram}`}>
                 <button type="button" aria-pressed={view === "shot"} onClick={() => showView("shot")}>
-                  {labels.site}
+                  {showcase.standIn?.label ?? labels.site}
                 </button>
                 <button type="button" aria-pressed={view === "diagram"} onClick={() => showView("diagram")}>
                   {labels.diagram}
@@ -99,15 +99,20 @@ export function ProjectRow({
             )}
             <div className="prow-layers">
               {shotCount > 0 && (
-                <figure className="prow-shot" data-show={view === "shot" ? "true" : undefined}>
-                  <div className="prow-shot__bar font-mono" aria-hidden="true">
-                    <span className="prow-shot__dots">
-                      <i />
-                      <i />
-                      <i />
-                    </span>
-                    <span className="truncate">{host}</span>
-                  </div>
+                <figure
+                  className={cn("prow-shot", showcase.standIn && "prow-shot--stand-in")}
+                  data-show={view === "shot" ? "true" : undefined}
+                >
+                  {!showcase.standIn && (
+                    <div className="prow-shot__bar font-mono" aria-hidden="true">
+                      <span className="prow-shot__dots">
+                        <i />
+                        <i />
+                        <i />
+                      </span>
+                      <span className="truncate">{host}</span>
+                    </div>
+                  )}
                   <div className="prow-shot__view">
                     {shots.map((shot, i) => (
                       // eslint-disable-next-line @next/next/no-img-element
@@ -123,6 +128,9 @@ export function ProjectRow({
                       />
                     ))}
                   </div>
+                  {showcase.standIn && (
+                    <figcaption className="prow-shot__credit">{showcase.standIn.credit}</figcaption>
+                  )}
                 </figure>
               )}
               <div className="prow-diagram" data-show={view === "diagram" ? "true" : undefined}>
@@ -157,7 +165,7 @@ export function ProjectRow({
             </ul>
 
             <ol className="prow-steps mt-6">
-              {shotCount > 0 && (
+              {shotCount > 0 && !showcase.standIn && (
                 <li className="prow-shot-picker">
                   <div className="mb-1.5 text-sm font-medium text-muted-foreground">{labels.site}</div>
                   <div className="mb-3 flex flex-wrap gap-2">
@@ -176,7 +184,7 @@ export function ProjectRow({
                 </li>
               )}
               {showcase.steps.map((item, i) => {
-                const group = item.group ?? (shotCount > 0 ? labels.diagram : undefined)
+                const group = item.group ?? (shotCount > 0 && !showcase.standIn ? labels.diagram : undefined)
                 const heading = group !== lastGroup ? group : undefined
                 lastGroup = group
                 const state =

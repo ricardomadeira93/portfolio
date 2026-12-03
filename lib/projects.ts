@@ -57,7 +57,7 @@ export const projects: Record<SiteLanguage, Project[]> = {
     },
     {
       title: "GIS Project",
-      subtitle: "Geospatial portal for the public administration",
+      subtitle: "Geospatial portal for public administration",
       meta: "Winning, May 2026 to present",
       tags: ["React", "TypeScript", ".NET 10", "PostGIS", "GeoServer"],
       description:
@@ -557,6 +557,9 @@ export interface ProjectShowcase {
   diagramLabel: string
   steps: ProjectStep[]
   shots?: ProjectShot[]
+  // Set when the image is not the project itself but a stand-in for work that
+  // cannot be shown: no browser frame, its own tab label and a credit line.
+  standIn?: { label: string; credit: string }
 }
 
 // Unaltered 1600x1000 captures in public/projects, shared by every language.
@@ -567,6 +570,8 @@ const shotFiles = {
   starkHome: "/projects/stark-home.jpg",
   draftHome: "/projects/draft-home.jpg",
   draftInspect: "/projects/draft-inspect.jpg",
+  // A public-domain USGS web map of Boulder, Colorado, cropped. Not the client's portal.
+  gisMap: "/projects/gis-map.jpg",
 }
 
 export const showcase: Record<SiteLanguage, Record<ProjectSlug, ProjectShowcase>> = {
@@ -581,6 +586,14 @@ export const showcase: Record<SiteLanguage, Record<ProjectSlug, ProjectShowcase>
         { text: "Read dynamic legends" },
         { text: "Generate documents for print" },
       ],
+      shots: [
+        {
+          src: shotFiles.gisMap,
+          label: "Map",
+          alt: "A US Geological Survey web map of Boulder, Colorado, with shaded relief, streets and trails, used as a stand-in for the client's portal.",
+        },
+      ],
+      standIn: { label: "Map", credit: "Map: USGS, public domain. A stand-in: the client's portal is not shown." },
     },
     "aorus-tale": {
       diagram: "flow",
@@ -677,6 +690,14 @@ export const showcase: Record<SiteLanguage, Record<ProjectSlug, ProjectShowcase>
         { text: "Ver legendas dinâmicas" },
         { text: "Gerar documentos para impressão" },
       ],
+      shots: [
+        {
+          src: shotFiles.gisMap,
+          label: "Mapa",
+          alt: "Um mapa web do Serviço Geológico dos EUA de Boulder, no Colorado, com relevo sombreado, ruas e trilhos, usado em vez do portal do cliente.",
+        },
+      ],
+      standIn: { label: "Mapa", credit: "Mapa: USGS, domínio público. Usado em vez do portal do cliente, que não é mostrado." },
     },
     "aorus-tale": {
       diagram: "flow",
@@ -773,6 +794,14 @@ export const showcase: Record<SiteLanguage, Record<ProjectSlug, ProjectShowcase>
         { text: "Ver leyendas dinámicas" },
         { text: "Generar documentos para impresión" },
       ],
+      shots: [
+        {
+          src: shotFiles.gisMap,
+          label: "Mapa",
+          alt: "Un mapa web del Servicio Geológico de EE. UU. de Boulder, Colorado, con relieve sombreado, calles y senderos, usado en lugar del portal del cliente.",
+        },
+      ],
+      standIn: { label: "Mapa", credit: "Mapa: USGS, dominio público. Se usa en lugar del portal del cliente, que no se muestra." },
     },
     "aorus-tale": {
       diagram: "flow",

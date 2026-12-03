@@ -152,6 +152,21 @@
   box-shadow: 6px 6px 0 0 color-mix(in oklch, var(--accent) 35%, transparent);
 }
 
+/* A stand-in image (the GIS row's public-domain map): no browser frame, so it
+   does not pass for the project's own site, and a credit line under it. */
+.prow-shot--stand-in {
+  border-color: var(--border);
+  background: var(--background);
+}
+
+.prow-shot__credit {
+  padding: 0.5rem 0.625rem;
+  border-top: 1px solid var(--border);
+  color: var(--muted-foreground);
+  font-size: 0.75rem;
+  line-height: 1.4;
+}
+
 .prow-shot__bar {
   display: flex;
   align-items: center;

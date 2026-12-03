@@ -2,7 +2,7 @@
 
 import Image from "next/image"
 import Link from "next/link"
-import { getProject } from "@/lib/projects"
+import { getProject, showcase, type ProjectSlug } from "@/lib/projects"
 import { Footer } from "./footer"
 import { useLanguage } from "./language-provider"
 import { translations } from "./projects"
@@ -22,6 +22,8 @@ export function ProjectPage({ slug }: { slug: string }) {
   const project = getProject(language, slug)
   if (!project) return null
   const t = translations
+  const sc = showcase[language][slug as ProjectSlug]
+  const standIn = !project.image && sc?.standIn && sc.shots?.[0] ? { ...sc.shots[0], credit: sc.standIn.credit } : null
 
   return (
     <>
@@ -61,6 +63,23 @@ export function ProjectPage({ slug }: { slug: string }) {
                 priority
               />
             </div>
+          )}
+
+          {standIn && (
+            <figure className="mt-8 border border-border">
+              <Image
+                src={standIn.src}
+                alt={standIn.alt}
+                width={1600}
+                height={1000}
+                sizes="(min-width: 768px) 768px, 100vw"
+                className="h-auto w-full"
+                priority
+              />
+              <figcaption className="border-t border-border px-3 py-2 text-xs text-muted-foreground">
+                {standIn.credit}
+              </figcaption>
+            </figure>
           )}
 
           <ul className="mt-10 space-y-2">
