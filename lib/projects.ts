@@ -600,14 +600,14 @@ export const showcase: Record<SiteLanguage, Record<ProjectSlug, ProjectShowcase>
       diagramLabel:
         "Diagram: one order with two payment attempts. Before the fix, attempt 1 is declined, the order is cancelled and fulfilment refuses the approved attempt 2. After it, the order stays open and attempt 2 marks it paid and delivered.",
       steps: [
-        { group: "The payment bug, before the fix", text: "Attempt 1 is declined" },
-        { group: "The payment bug, before the fix", text: "Order cancelled" },
-        { group: "The payment bug, before the fix", text: "Attempt 2 is approved" },
-        { group: "The payment bug, before the fix", text: "Fulfilment refuses: paid, nothing delivered" },
-        { group: "After the fix", text: "Attempt 1 is declined" },
-        { group: "After the fix", text: "Order stays open" },
-        { group: "After the fix", text: "Attempt 2 is approved" },
-        { group: "After the fix", text: "Order marked paid and delivered" },
+        { group: "Before: a retry after a declined card is paid but not delivered", text: "Attempt 1 is declined" },
+        { group: "Before: a retry after a declined card is paid but not delivered", text: "Order cancelled" },
+        { group: "Before: a retry after a declined card is paid but not delivered", text: "Attempt 2 is approved" },
+        { group: "Before: a retry after a declined card is paid but not delivered", text: "Fulfilment refuses: paid, nothing delivered" },
+        { group: "After: the retry delivers the order", text: "Attempt 1 is declined" },
+        { group: "After: the retry delivers the order", text: "Order stays open" },
+        { group: "After: the retry delivers the order", text: "Attempt 2 is approved" },
+        { group: "After: the retry delivers the order", text: "Order marked paid and delivered" },
       ],
       shots: [
         {
@@ -704,14 +704,14 @@ export const showcase: Record<SiteLanguage, Record<ProjectSlug, ProjectShowcase>
       diagramLabel:
         "Diagrama: uma encomenda com duas tentativas de pagamento. Antes da correção, a tentativa 1 é recusada, a encomenda é cancelada e o cumprimento recusa a tentativa 2, que foi aprovada. Depois da correção, a encomenda continua aberta e a tentativa 2 marca-a como paga e entregue.",
       steps: [
-        { group: "O erro de pagamento, antes da correção", text: "Tentativa 1 recusada" },
-        { group: "O erro de pagamento, antes da correção", text: "Encomenda cancelada" },
-        { group: "O erro de pagamento, antes da correção", text: "Tentativa 2 aprovada" },
-        { group: "O erro de pagamento, antes da correção", text: "O cumprimento recusa: pago, nada entregue" },
-        { group: "Depois da correção", text: "Tentativa 1 recusada" },
-        { group: "Depois da correção", text: "A encomenda continua aberta" },
-        { group: "Depois da correção", text: "Tentativa 2 aprovada" },
-        { group: "Depois da correção", text: "Encomenda marcada como paga e entregue" },
+        { group: "Antes: uma nova tentativa após um cartão recusado fica paga mas não entregue", text: "Tentativa 1 recusada" },
+        { group: "Antes: uma nova tentativa após um cartão recusado fica paga mas não entregue", text: "Encomenda cancelada" },
+        { group: "Antes: uma nova tentativa após um cartão recusado fica paga mas não entregue", text: "Tentativa 2 aprovada" },
+        { group: "Antes: uma nova tentativa após um cartão recusado fica paga mas não entregue", text: "O cumprimento recusa: pago, nada entregue" },
+        { group: "Depois: a nova tentativa entrega a encomenda", text: "Tentativa 1 recusada" },
+        { group: "Depois: a nova tentativa entrega a encomenda", text: "A encomenda continua aberta" },
+        { group: "Depois: a nova tentativa entrega a encomenda", text: "Tentativa 2 aprovada" },
+        { group: "Depois: a nova tentativa entrega a encomenda", text: "Encomenda marcada como paga e entregue" },
       ],
       shots: [
         {
@@ -808,14 +808,14 @@ export const showcase: Record<SiteLanguage, Record<ProjectSlug, ProjectShowcase>
       diagramLabel:
         "Diagrama: un pedido con dos intentos de pago. Antes de la corrección, el intento 1 se rechaza, el pedido se cancela y el cumplimiento se niega a actuar cuando el intento 2 se aprueba. Después de la corrección, el pedido sigue abierto y el intento 2 lo marca como pagado y entregado.",
       steps: [
-        { group: "El error de pago, antes de la corrección", text: "Intento 1 rechazado" },
-        { group: "El error de pago, antes de la corrección", text: "Pedido cancelado" },
-        { group: "El error de pago, antes de la corrección", text: "Intento 2 aprobado" },
-        { group: "El error de pago, antes de la corrección", text: "El cumplimiento se niega: pagado, nada entregado" },
-        { group: "Después de la corrección", text: "Intento 1 rechazado" },
-        { group: "Después de la corrección", text: "El pedido sigue abierto" },
-        { group: "Después de la corrección", text: "Intento 2 aprobado" },
-        { group: "Después de la corrección", text: "Pedido marcado como pagado y entregado" },
+        { group: "Antes: un reintento tras una tarjeta rechazada queda pagado pero no entregado", text: "Intento 1 rechazado" },
+        { group: "Antes: un reintento tras una tarjeta rechazada queda pagado pero no entregado", text: "Pedido cancelado" },
+        { group: "Antes: un reintento tras una tarjeta rechazada queda pagado pero no entregado", text: "Intento 2 aprobado" },
+        { group: "Antes: un reintento tras una tarjeta rechazada queda pagado pero no entregado", text: "El cumplimiento se niega: pagado, nada entregado" },
+        { group: "Después: el reintento entrega el pedido", text: "Intento 1 rechazado" },
+        { group: "Después: el reintento entrega el pedido", text: "El pedido sigue abierto" },
+        { group: "Después: el reintento entrega el pedido", text: "Intento 2 aprobado" },
+        { group: "Después: el reintento entrega el pedido", text: "Pedido marcado como pagado y entregado" },
       ],
       shots: [
         {
