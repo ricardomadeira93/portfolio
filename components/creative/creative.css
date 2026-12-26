@@ -57,7 +57,7 @@ html:not(.js) .js-only{display:none!important}
 .visit{display:inline-flex;align-items:center;min-height:44px;font-size:17px;font-weight:700;text-decoration:underline;text-underline-offset:5px;text-decoration-thickness:2px}
 
 /* Ummel: the name stands on the horizon line, the sea holds the words */
-.ummel{--ground:#02201f;--horizon:71.5svh}
+.ummel{--ground:#02201f;--horizon:71.5svh;--sea:11 20 16;--sky:7 14 14}
 .ummel .night{position:absolute;inset:0;background:#0b0304;opacity:0;pointer-events:none}
 .ummel .haze{display:none}
 .ummel h2{position:absolute;left:var(--pad);bottom:calc(100% - var(--horizon));font-size:10.6cqw;line-height:.715;font-weight:850;font-stretch:125%;letter-spacing:-.02em;margin-left:-.05em;text-transform:uppercase;text-shadow:0 0 .12em #02201f8c,0 0 .4em #02201f59}
@@ -142,8 +142,10 @@ html.js .mood .half+.half{transform:translateY(100%)}
   /* Martian Mono is wide even at 75%: one size down keeps the header on one row at 390 */
   .stage[data-now=nuwo] .bar :is(h1,.switch){font-size:13px}
   .stage[data-now=nuwo] :is(.switch,.tools){gap:12px}
-  /* the sun rises right behind the first line on phones: the sea darkens under the text */
-  .ummel .sea{grid-template-columns:auto minmax(0,1fr);gap:0 20px;padding:10px var(--pad) 0;inset-inline:0;background:linear-gradient(#02201f00,#02201fc4 26px)}
+  /* the sun rises right behind the first line on phones: the sea darkens under the text, down
+     past the index to the bottom edge, in the sea's own colour for the hour (--sea, set by the slider) */
+  .ummel .sea{grid-template-columns:auto minmax(0,1fr);gap:0 20px;padding:10px var(--pad) 0;inset-inline:0;isolation:isolate}
+  .ummel .sea::before{content:"";position:absolute;inset:0 0 -60px;z-index:-1;background:linear-gradient(rgb(var(--sea) / 0),rgb(var(--sea) / .78) 36px)}
   .ummel .sea>div{display:contents}
   .ummel .sea p{grid-column:1/-1;line-height:1.4}
   .ummel .day{grid-template-columns:auto minmax(0,1fr);gap:12px;align-items:center}
@@ -170,8 +172,9 @@ html.js .mood .half+.half{transform:translateY(100%)}
    middle and right of the picture there, so the name stands upright along the
    left edge instead of lying on the horizon. */
 @container (max-aspect-ratio:9/10){
-  .ummel h2{left:auto;right:auto;inset-inline-start:calc(var(--pad) - .1em);bottom:calc(100% - var(--horizon) + 2px);writing-mode:vertical-rl;rotate:180deg;font-size:min(23cqw,calc((var(--horizon) - 92px) / 4.75));line-height:.8;margin:0}
-  .ummel .haze{display:block;position:absolute;inset:0 0 auto;height:120px;background:linear-gradient(#02201fe6 0 56px,#02201f00);pointer-events:none}
+  /* left, not inset-inline-start: in vertical-rl that maps to top. The capitals start .037em inside the line box */
+  .ummel h2{left:calc(var(--pad) - .037em);right:auto;bottom:calc(100% - var(--horizon) + 2px);writing-mode:vertical-rl;rotate:180deg;font-size:min(23cqw,calc((var(--horizon) - 92px) / 4.75));line-height:.8;margin:0}
+  .ummel .haze{display:block;position:absolute;inset:0 0 auto;height:120px;background:linear-gradient(rgb(var(--sky) / .9) 0 56px,rgb(var(--sky) / 0));pointer-events:none}
   .nuwo .media{height:auto;aspect-ratio:760/800;top:max(56px,9cqh);-webkit-mask:linear-gradient(transparent,#000 12% 88%,transparent);mask:linear-gradient(transparent,#000 12% 88%,transparent)}
   .kloser .media,.kloser .fade{min-height:0;aspect-ratio:1120/896;top:52px}
   .mood h2{--mood-top:62%}

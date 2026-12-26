@@ -229,7 +229,7 @@ function run(track: HTMLDivElement, language: SiteLanguage, fonts: string[]) {
     S = stage.clientHeight
     W = stage.clientWidth
     // the painted horizon sits at 71.5% of the wide recording and 65% of the tall one; follow it through the cover crop
-    const [aspect, line] = narrow.matches ? [720 / 1280, 0.65] : [1920 / 1200, 0.715]
+    const [aspect, line] = narrow.matches ? [950 / 1688, 0.65] : [1920 / 1200, 0.715]
     const h = Math.max(S, W / aspect)
     room.ummel.style.setProperty("--horizon", `${(S - h) / 2 + line * h}px`)
     // the Mood title sits low, but never on its own paragraph (longer pt and es copy, short screens)
@@ -321,6 +321,19 @@ function run(track: HTMLDivElement, language: SiteLanguage, fonts: string[]) {
   let held = false
   let dusk = 0
   const hour = (v: number) => hours[v < 0.12 ? 0 : v < 0.38 ? 1 : v < 0.62 ? 2 : v < 0.86 ? 3 : 4]
+  // the sea's and the sky's colour through the day (medians of the bottom third and the top 8% of the
+  // phone recording, halved): on phones the shade under the words and the one under the header follow
+  // them, green in the morning, brown at sunset
+  const seas = [[11, 20, 16], [14, 28, 16], [8, 27, 16], [6, 30, 20], [13, 24, 16], [16, 17, 16], [16, 16, 10], [18, 16, 6], [22, 16, 3], [18, 10, 1]]
+  const skies = [[7, 14, 14], [3, 17, 17], [17, 32, 17], [17, 33, 22], [17, 32, 17], [19, 25, 17], [32, 24, 15], [32, 18, 10], [18, 14, 7], [22, 10, 3]]
+  const tint = (v: number) => {
+    const x = Math.min(1, Math.max(0, v)) * (seas.length - 1)
+    const i = Math.floor(x)
+    const j = Math.ceil(x)
+    const mix = (t: number[][]) => t[i].map((c, k) => Math.round(c + (t[j][k] - c) * (x - i))).join(" ")
+    room.ummel.style.setProperty("--sea", mix(seas))
+    room.ummel.style.setProperty("--sky", mix(skies))
+  }
   on(sky, "loadedmetadata", () => (sky.playbackRate = 0.55))
   on(sun, "input", () => {
     held = true
@@ -329,12 +342,14 @@ function run(track: HTMLDivElement, language: SiteLanguage, fonts: string[]) {
     sky.pause()
     if (sky.duration) sky.currentTime = (Number(sun.value) / 1000) * (sky.duration - 0.05)
     sun.setAttribute("aria-valuetext", hour(Number(sun.value) / 1000))
+    tint(Number(sun.value) / 1000)
   })
   on(sky, "timeupdate", () => {
     if (held || !sky.duration) return
     const v = sky.currentTime / sky.duration
     sun.value = String(v * 1000)
     sun.setAttribute("aria-valuetext", hour(v))
+    tint(v)
   })
   on(sky, "ended", () => {
     if (held) return
