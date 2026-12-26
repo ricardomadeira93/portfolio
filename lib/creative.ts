@@ -14,10 +14,10 @@ export const creativeCopy = {
     es: "Webs creativas | Ricardo Madeira",
   },
   description: {
-    en: "Four creative websites by Ricardo Madeira: Ummel, a video agency site that lasts one day; NUWO, an uncommissioned shop concept hung in space; Mood, a fashion storefront mockup; and Kloser, a prototype for an engineering firm.",
+    en: "Three creative websites by Ricardo Madeira: Ummel, a video agency site that lasts one day; NUWO, an uncommissioned shop concept hung in space; and Kloser, a prototype for an engineering firm.",
     "pt-PT":
-      "Quatro sites criativos de Ricardo Madeira: Ummel, o site de uma produtora de vídeo que dura um dia; NUWO, um conceito de loja suspenso no espaço que ninguém encomendou; Mood, a maqueta de uma loja de moda; e Kloser, um protótipo para uma empresa de engenharia.",
-    es: "Cuatro webs creativas de Ricardo Madeira: Ummel, la web de una productora de vídeo que dura un día; NUWO, un concepto de tienda suspendido en el espacio que nadie encargó; Mood, la maqueta de una tienda de moda; y Kloser, un prototipo para una empresa de ingeniería.",
+      "Três sites criativos de Ricardo Madeira: Ummel, o site de uma produtora de vídeo que dura um dia; NUWO, um conceito de loja suspenso no espaço que ninguém encomendou; e Kloser, um protótipo para uma empresa de engenharia.",
+    es: "Tres webs creativas de Ricardo Madeira: Ummel, la web de una productora de vídeo que dura un día; NUWO, un concepto de tienda suspendido en el espacio que nadie encargó; y Kloser, un prototipo para una empresa de ingeniería.",
   },
   heading: {
     en: "Creative websites",
@@ -60,29 +60,6 @@ export const pieces = {
     },
     visit: { en: "Visit the concept", "pt-PT": "Ver o conceito", es: "Ver el concepto" },
   },
-  mood: {
-    name: "Mood",
-    url: "https://mood-gamma.vercel.app/en",
-    text: {
-      en: "A storefront mockup for a fashion house. You choose a door first: ready to wear, or made to order. The garments turn in 3D and the photography is stock.",
-      "pt-PT":
-        "A maqueta de uma loja online para uma casa de moda. Primeiro escolhe-se uma porta: pronto-a-vestir ou feito por medida. As peças rodam em 3D e as fotografias são de banco de imagens.",
-      es: "La maqueta de una tienda online para una casa de moda. Primero eliges una puerta: prêt-à-porter o a medida. Las prendas giran en 3D y las fotos son de banco de imágenes.",
-    },
-    visit: { en: "Visit Mood", "pt-PT": "Visitar o Mood", es: "Visitar Mood" },
-    alt: {
-      left: {
-        en: "A person seen from behind in a white hooded sweatshirt",
-        "pt-PT": "Uma pessoa vista de costas, com uma sweatshirt branca com capuz",
-        es: "Una persona de espaldas con una sudadera blanca con capucha",
-      },
-      right: {
-        en: "A model in a cream top with white eyeliner, head tilted",
-        "pt-PT": "Uma modelo com um top cor de creme e eyeliner branco, de cabeça inclinada",
-        es: "Una modelo con un top color crema y delineador blanco, con la cabeza inclinada",
-      },
-    },
-  },
   kloser: {
     name: "Kloser",
     url: "https://klose-omega.vercel.app",
@@ -108,4 +85,4 @@ export const pieces = {
 } as const
 
 export type PieceId = keyof typeof pieces
-export const pieceOrder: PieceId[] = ["ummel", "nuwo", "mood", "kloser"]
+export const pieceOrder: PieceId[] = ["ummel", "nuwo", "kloser"]

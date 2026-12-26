@@ -18,7 +18,7 @@ const shareImage = {
   url: "/creative/share.jpg",
   width: 1200,
   height: 630,
-  alt: "Ummel, NUWO, Mood and Kloser: four sites by Ricardo Madeira",
+  alt: "Ummel, NUWO and Kloser: three sites by Ricardo Madeira",
 }
 
 export function creativeMetadata(language: SiteLanguage): Metadata {
@@ -38,7 +38,6 @@ export function creativeMetadata(language: SiteLanguage): Metadata {
 const labels: Record<(typeof pieceOrder)[number], string> = {
   ummel: "Website",
   nuwo: "Website concept",
-  mood: "Storefront mockup",
   kloser: "Website prototype",
 }
 

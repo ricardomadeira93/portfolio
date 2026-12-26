@@ -1,5 +1,5 @@
 import { Analytics } from "@vercel/analytics/next"
-import { Archivo, Bodoni_Moda, Martian_Mono, Urbanist } from "next/font/google"
+import { Archivo, Martian_Mono, Urbanist } from "next/font/google"
 import type { ReactNode } from "react"
 import type { SiteLanguage } from "@/lib/site"
 import "./creative.css"
@@ -9,10 +9,9 @@ import "./creative.css"
 // comes near.
 const archivo = Archivo({ subsets: ["latin"], axes: ["wdth"], variable: "--f-archivo", display: "swap" })
 const martian = Martian_Mono({ subsets: ["latin"], axes: ["wdth"], variable: "--f-martian", display: "swap", preload: false })
-const bodoni = Bodoni_Moda({ subsets: ["latin"], axes: ["opsz"], variable: "--f-bodoni", display: "swap", preload: false })
 const urbanist = Urbanist({ subsets: ["latin"], variable: "--f-urbanist", display: "swap", preload: false })
 
-export const pieceFonts = [archivo, martian, bodoni, urbanist].map((font) => font.style.fontFamily)
+export const pieceFonts = [archivo, martian, urbanist].map((font) => font.style.fontFamily)
 
 // Marks the document before the first paint so the stacked no-script layout
 // never flashes before the stage.
@@ -22,7 +21,7 @@ export function CreativeShell({ language, children }: { language: SiteLanguage; 
   return (
     <html
       lang={language}
-      className={[archivo.variable, martian.variable, bodoni.variable, urbanist.variable].join(" ")}
+      className={[archivo.variable, martian.variable, urbanist.variable].join(" ")}
       suppressHydrationWarning
     >
       <head>

@@ -21,11 +21,10 @@ The site is available in English (/), Portuguese (/pt) and Spanish (/es).
 
 ## Creative sites
 
-https://www.ricardomadeira.dev/creative shows four creative websites, one per screen, each in its own type and colours:
+https://www.ricardomadeira.dev/creative shows three creative websites, one per screen, each in its own type and colours:
 
 - Ummel: a site for Pedro Boullosa's video agency in Natal, Brazil. The page lasts one day, from sunrise to sunset. https://ummel.vercel.app
 - NUWO: an uncommissioned concept by Forma Studio for a clothing label's shop, hung in space around its own logo. The label is not involved. https://nuwo.vercel.app
-- Mood: a storefront mockup for a fashion house with stock photography. https://mood-gamma.vercel.app/en
 - Kloser: a prototype for an engineering firm in Rio de Janeiro; picking a job takes the building apart to show it. https://klose-omega.vercel.app
 
 ## Case studies

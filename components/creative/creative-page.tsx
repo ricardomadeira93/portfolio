@@ -29,27 +29,9 @@ function Scene({ name, loop }: { name: string; loop?: boolean }) {
   )
 }
 
-function MoodDoor({ name, alt }: { name: string; alt: string }) {
-  return (
-    <div className="half">
-      <picture>
-        <source type="image/avif" srcSet={`${media(`${name}-900.avif`)} 900w, ${media(`${name}-1400.avif`)} 1400w`} sizes="50vw" />
-        <img
-          src={media(`${name}-900.webp`)}
-          srcSet={`${media(`${name}-900.webp`)} 900w, ${media(`${name}-1400.webp`)} 1400w`}
-          sizes="50vw"
-          alt={alt}
-          loading="lazy"
-          decoding="async"
-        />
-      </picture>
-    </div>
-  )
-}
-
 export function CreativePage({ language, fonts }: { language: SiteLanguage; fonts: string[] }) {
   const root = useRef<HTMLDivElement>(null)
-  const { ummel, nuwo, mood, kloser } = pieces
+  const { ummel, nuwo, kloser } = pieces
   const t = creativeCopy
 
   useEffect(() => {
@@ -109,26 +91,10 @@ export function CreativePage({ language, fonts }: { language: SiteLanguage; font
                 </a>
               </div>
             </div>
-          </section>
-
-          <section className="room mood" id="mood" data-i="2" aria-labelledby="h-mood">
-            <div className="doors">
-              <MoodDoor name="mood-left" alt={mood.alt.left[language]} />
-              <MoodDoor name="mood-right" alt={mood.alt.right[language]} />
-            </div>
-            <h2 id="h-mood">{mood.name}</h2>
-            <div className="words">
-              <div>
-                <p>{mood.text[language]}</p>
-                <a className="visit" href={mood.url} target="_blank" rel="noopener">
-                  {mood.visit[language]}
-                </a>
-              </div>
-            </div>
             <div className="edge" />
           </section>
 
-          <section className="room kloser" id="kloser" data-i="3" aria-labelledby="h-kloser">
+          <section className="room kloser" id="kloser" data-i="2" aria-labelledby="h-kloser">
             <Scene name="kloser" />
             <canvas className="fade" aria-hidden="true" />
             <div className="panel">
@@ -151,7 +117,7 @@ export function CreativePage({ language, fonts }: { language: SiteLanguage; font
         </main>
 
         <nav className="index" aria-label={t.pieces[language]}>
-          {[ummel, nuwo, mood, kloser].map((piece, i) => (
+          {[ummel, nuwo, kloser].map((piece, i) => (
             <a key={piece.name} href={`#${piece.name.toLowerCase()}`} data-go={i} aria-current={i === 0 ? "true" : undefined}>
               {piece.name}
             </a>
@@ -172,14 +138,12 @@ function run(track: HTMLDivElement, language: SiteLanguage, fonts: string[]) {
   const $ = <T extends Element = HTMLElement>(s: string) => track.querySelector(s) as T
   const $$ = <T extends Element = HTMLElement>(s: string) => [...track.querySelectorAll(s)] as T[]
   const stage = $(".stage")
-  const room = { ummel: $(".ummel"), nuwo: $(".nuwo"), mood: $(".mood"), kloser: $(".kloser") }
-  const names = ["ummel", "nuwo", "mood", "kloser"] as const
+  const room = { ummel: $(".ummel"), nuwo: $(".nuwo"), kloser: $(".kloser") }
+  const names = ["ummel", "nuwo", "kloser"] as const
   const ring = $(".ring")
-  const [doorL, doorR] = $$(".half")
-  const moodText = [$(".mood h2"), $(".mood .words")]
   const calm = matchMedia("(prefers-reduced-motion: reduce)")
   const narrow = matchMedia(tall)
-  const corner = { first: [$(".bar h1"), $(".pause")], last: [$(".tools"), ...$$(".index a")] }
+  const corners = [$(".bar h1"), ...$$(".switch a"), $(".lang"), ...$$(".index a"), $(".pause")]
   const clamp = (v: number) => Math.min(1, Math.max(0, v))
   const off = new AbortController()
   const on = (el: EventTarget, type: string, fn: (e: Event) => void, opts: AddEventListenerOptions = {}) =>
@@ -232,25 +196,33 @@ function run(track: HTMLDivElement, language: SiteLanguage, fonts: string[]) {
     const [aspect, line] = narrow.matches ? [950 / 1688, 0.65] : [1920 / 1200, 0.715]
     const h = Math.max(S, W / aspect)
     room.ummel.style.setProperty("--horizon", `${(S - h) / 2 + line * h}px`)
-    // the Mood title sits low, but never on its own paragraph (longer pt and es copy, short screens)
-    const words = $(".mood .words")
-    room.mood.style.setProperty("--words-top", `${words.offsetTop}px`)
+    spots = []
     videos.forEach((v) => v.dataset.file && source(v))
     render()
   }
 
   const top = () => track.getBoundingClientRect().top + window.scrollY
 
+  // The middle of each corner word on the stage, measured once per layout and change of face.
+  let spots: [number, number][] = []
+  const place = () => {
+    const box = stage.getBoundingClientRect()
+    spots = corners.map((e) => {
+      const r = e.getBoundingClientRect()
+      return [r.left + r.width / 2 - box.left, r.top + r.height / 2 - box.top]
+    })
+  }
+
   // One door per piece, each opened by the scroll position itself.
   function render() {
     frame = 0
     const t = Math.max(0, (window.scrollY - top()) / S)
-    const p = [1, 2, 3].map((i) => {
+    const p = [1, 2].map((i) => {
       const v = clamp((t - (STEP * (i - 1) + 0.28)) / (STEP - 0.38))
       return calm.matches ? +(v > 0.5) : v
     })
-    const [oval, doors, roof] = p
-    for (let i = 1; i < 4; i++) if (t > STEP * (i - 1) + 0.12) bring(i)
+    const [oval, roof] = p
+    for (let i = 1; i < 3; i++) if (t > STEP * (i - 1) + 0.12) bring(i)
 
     const rx = oval * 0.74 * W
     const ry = Math.pow(oval, 1.5) * 0.74 * S
@@ -258,25 +230,35 @@ function run(track: HTMLDivElement, language: SiteLanguage, fonts: string[]) {
     ring.style.visibility = oval > 0 && oval < 1 ? "visible" : "hidden"
     ring.style.clipPath = `ellipse(${rx * 1.035 + 8}px ${ry * 1.05 + 8}px at 50% 46%)`
 
-    const shut = 1 - Math.pow(1 - doors, 2)
-    room.mood.style.clipPath = doors > 0 && roof < 1 ? "none" : "inset(50%)"
-    doorL.style.transform = `translateY(${(shut - 1) * 100}%)`
-    doorR.style.transform = `translateY(${(1 - shut) * 100}%)`
-    moodText.forEach((e) => (e.style.opacity = String(clamp((doors - 0.72) / 0.25))))
-
-    // while Mood's doors slide in, the corners change ink as the photographs reach them
-    const mid = doors > 0 && doors < 1
-    corner.first.forEach((e) => (e.style.color = mid ? (shut > 0.07 ? "#141313" : "#fff") : ""))
-    corner.last.forEach((e) => (e.style.color = mid ? (shut > 0.94 ? "#141313" : "#fff") : ""))
-
-    room.mood.style.transform = roof ? `translateY(${-roof * 122}%) rotate(${Math.sin((roof * Math.PI) / 2) * 5}deg)` : "none"
+    // NUWO comes off like a roof, tipping up from its bottom right corner, and Kloser is underneath
+    const lift = -roof * 1.22 * S
+    const tip = (Math.sin((roof * Math.PI) / 2) * 5 * Math.PI) / 180
+    room.nuwo.style.transform = roof ? `translateY(${lift}px) rotate(${tip}rad)` : "none"
     $(".edge").style.opacity = roof > 0 ? "1" : "0"
     room.kloser.style.clipPath = roof > 0 ? "none" : "inset(50%)"
 
-    const n = roof > 0.55 ? 3 : doors > 0.6 ? 2 : oval > 0.6 ? 1 : 0
+    // meanwhile each corner word takes the ink of the piece under it: white while the dark roof
+    // still covers it, Kloser's black once the roof has cleared it. A halo in the other piece's
+    // colour carries the word over NUWO's logo and over the edge as it crosses
+    const mid = roof > 0 && roof < 1
+    if (mid && !spots.length) place()
+    corners.forEach((e, k) => {
+      if (!mid) return (e.style.color = e.style.textShadow = "")
+      // the word's middle, carried back through NUWO's transform onto the roof as it was
+      const dx = spots[k][0] - W
+      const dy = spots[k][1] - S - lift
+      const across = Math.cos(tip) * dx + Math.sin(tip) * dy
+      const down = Math.cos(tip) * dy - Math.sin(tip) * dx
+      const roofed = down <= 0 && across >= -W
+      e.style.color = roofed ? "#fff" : "#171717"
+      e.style.textShadow = roofed ? "0 0 1px #141414, 0 0 4px #141414, 0 0 10px #141414" : "0 0 1px #f3f3f3, 0 0 4px #f3f3f3, 0 0 10px #f3f3f3"
+    })
+
+    const n = roof > 0.55 ? 2 : oval > 0.6 ? 1 : 0
     if (n !== now) {
       now = n
       stage.dataset.now = names[n]
+      spots = [] // the header and index change face with the piece
       $$("[data-go]").forEach((a, i) => (i === n ? a.setAttribute("aria-current", "true") : a.removeAttribute("aria-current")))
       play()
     }
@@ -288,7 +270,6 @@ function run(track: HTMLDivElement, language: SiteLanguage, fonts: string[]) {
   on(window, "scroll", () => (frame ||= requestAnimationFrame(render)), { passive: true })
   const sizes = new ResizeObserver(layout)
   sizes.observe(stage)
-  sizes.observe($(".mood .words"))
   on(narrow, "change", layout)
   $$("[data-go]").forEach((a) =>
     on(a, "click", (e) => {
@@ -309,7 +290,7 @@ function run(track: HTMLDivElement, language: SiteLanguage, fonts: string[]) {
     const d = ({ ArrowRight: 1, ArrowDown: 1, PageDown: 1, ArrowLeft: -1, ArrowUp: -1, PageUp: -1 } as Record<string, number>)[e.key]
     if (d && now >= 0) {
       e.preventDefault()
-      go(Math.min(3, Math.max(0, now + d)))
+      go(Math.min(2, Math.max(0, now + d)))
     }
   })
 
@@ -411,7 +392,7 @@ function run(track: HTMLDivElement, language: SiteLanguage, fonts: string[]) {
     const tick = () => {
       if (!site.paused && site.currentTime >= (seg + 1) * SEG - 0.07) {
         site.pause()
-        if (!chosen && !paused && now === 3) rest = later(() => job((seg + 1) % 4), 1700)
+        if (!chosen && !paused && now === 2) rest = later(() => job((seg + 1) % 4), 1700)
         return
       }
       if (!site.paused) ticking = requestAnimationFrame(tick)
@@ -428,8 +409,8 @@ function run(track: HTMLDivElement, language: SiteLanguage, fonts: string[]) {
     go(sky, now === 0 && !held)
     go(spin, now === 1)
     cancel(rest)
-    if (now === 3 && !chosen && !paused) rest = later(() => job((seg + 1) % 4), 900)
-    if (now !== 3 || paused) site.pause()
+    if (now === 2 && !chosen && !paused) rest = later(() => job((seg + 1) % 4), 900)
+    if (now !== 2 || paused) site.pause()
   }
   const pause = $(".pause")
   const verb = $(".verb")
@@ -453,21 +434,10 @@ function run(track: HTMLDivElement, language: SiteLanguage, fonts: string[]) {
     play()
   })
 
-  // Mood: the door under the pointer opens wider
-  const wide = (side?: 0 | 1) => {
-    doorL.style.width = side === 0 ? "58%" : side === 1 ? "42.05%" : ""
-    doorR.style.width = side === 1 ? "58%" : side === 0 ? "42.05%" : ""
-  }
-  if (matchMedia("(hover: hover)").matches) {
-    on(doorL, "pointerenter", () => wide(0))
-    on(doorR, "pointerenter", () => wide(1))
-    on(room.mood, "pointerleave", () => wide())
-  }
-
   bring(0)
   label()
   layout()
-  // a link to /creative#mood opens on that piece
+  // a link to /creative#kloser opens on that piece
   const start = names.indexOf(location.hash.slice(1) as (typeof names)[number])
   if (start > 0) go(start, true)
 
