@@ -1,0 +1,179 @@
+/* The creative page. Its own stylesheet and root layout: nothing from the
+   software site's globals.css or theme reaches it, and this file reaches
+   nothing else.
+
+   Without JavaScript the four pieces stack one under another as plain
+   sections. With it (html.js, set before the first paint) they share one
+   sticky stage, and the scroll position opens a door from each piece into
+   the next. */
+
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;background:#141414}
+body{margin:0}
+h1,h2,p{margin:0}
+a{color:inherit}
+button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer}
+:focus-visible{outline:3px solid currentColor;outline-offset:4px}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+@media (prefers-reduced-motion:no-preference){html.js{scroll-behavior:auto}}
+
+/* The stage wears the clothes of whichever piece is open: type and ink both change. */
+.stage{--pad:clamp(16px,3cqw,44px);position:relative;color:var(--ink);font-family:var(--face);background:#02201f;container-type:inline-size}
+.stage,.room{--ink:#fff6d8;--face:var(--f-archivo),sans-serif}
+.stage[data-now=ummel],.ummel{--ink:#fff6d8;--face:var(--f-archivo),sans-serif}
+.stage[data-now=nuwo],.nuwo{--ink:#fff;--face:var(--f-martian),monospace}
+.stage[data-now=nuwo] :is(.bar,.index){font-stretch:75%}
+.stage[data-now=mood],.mood{--ink:#141313;--face:var(--f-bodoni),serif}
+.stage[data-now=mood] :is(.bar,.index),.mood :is(p,.visit){font-variation-settings:"opsz" 6}
+.stage[data-now=kloser],.kloser{--ink:#171717;--face:var(--f-urbanist),sans-serif}
+
+.bar{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:0 16px;padding:6px var(--pad)}
+.bar h1{font-size:17px;font-weight:600;line-height:1.3;padding:11px 0}
+.tools{display:flex;align-items:center;gap:22px;margin-left:auto}
+.switch{display:flex;gap:22px;font-size:17px;line-height:1.3}
+.switch a{display:inline-flex;align-items:center;min-height:44px;text-decoration:none}
+.switch a:hover,.index a:hover,.visit:hover{text-decoration:underline;text-underline-offset:5px;text-decoration-thickness:2px}
+.switch [aria-current],.index [aria-current]{font-weight:750;text-decoration:underline;text-underline-offset:5px;text-decoration-thickness:3px}
+
+.lang{position:relative;display:inline-flex;align-items:center;gap:6px;min-height:44px;min-width:44px;font-size:15px;font-weight:600;line-height:1}
+.lang .code{padding:4px 0;border-bottom:2px solid currentColor}
+.lang::after{content:"";width:7px;height:7px;margin:-4px 2px 0 1px;border:solid currentColor;border-width:0 2px 2px 0;rotate:45deg}
+.lang select{position:absolute;inset:0;width:100%;opacity:0;cursor:pointer;font-size:16px;appearance:none;border:0}
+.lang:focus-within{outline:3px solid currentColor;outline-offset:2px}
+.lang:has(select:focus:not(:focus-visible)){outline:none}
+
+.index{display:flex;flex-wrap:wrap;align-items:center;gap:0 clamp(14px,3cqw,40px);padding:6px var(--pad) 8px;font-size:17px}
+.index a,.index button{display:inline-flex;align-items:center;min-height:44px;text-decoration:none}
+.index button{margin-left:auto;white-space:nowrap}
+html:not(.js) .js-only{display:none!important}
+
+.room{position:relative;min-height:100svh;overflow:hidden;color:var(--ink);font-family:var(--face);background:var(--ground)}
+.media,.media>*{position:absolute;inset:0;width:100%;height:100%}
+.media img,.media video{display:block;width:100%;height:100%;object-fit:cover}
+.media video{visibility:hidden}
+.media.ready video{visibility:visible}
+.media.ready .still{visibility:hidden}
+.room p{font-size:17px;line-height:1.5;max-width:44ch;text-wrap:pretty}
+.visit{display:inline-flex;align-items:center;min-height:44px;font-size:17px;font-weight:700;text-decoration:underline;text-underline-offset:5px;text-decoration-thickness:2px}
+
+/* Ummel: the name stands on the horizon line, the sea holds the words */
+.ummel{--ground:#02201f;--horizon:71.5svh}
+.ummel .night{position:absolute;inset:0;background:#0b0304;opacity:0;pointer-events:none}
+.ummel .haze{display:none}
+.ummel h2{position:absolute;left:var(--pad);bottom:calc(100% - var(--horizon));font-size:10.6cqw;line-height:.715;font-weight:850;font-stretch:125%;letter-spacing:-.02em;margin-left:-.05em;text-transform:uppercase;text-shadow:0 0 .12em #02201f8c,0 0 .4em #02201f59}
+.ummel .sea{position:absolute;inset:var(--horizon) var(--pad) 60px;display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:8px 6cqw;align-content:start;padding-top:18px}
+.day{color:#fff;display:grid;gap:4px;font-size:17px;font-weight:600}
+.day input{appearance:none;width:100%;height:44px;background:none;cursor:grab;color:inherit;margin:0}
+.day input::-webkit-slider-runnable-track{height:2px;background:currentColor}
+.day input::-moz-range-track{height:2px;background:currentColor}
+.day input::-webkit-slider-thumb{appearance:none;width:26px;height:26px;margin-top:-12px;border-radius:50%;background:#ffb21a}
+.day input::-moz-range-thumb{width:26px;height:26px;border:0;border-radius:50%;background:#ffb21a}
+
+/* NUWO: arrives through its own oval */
+.ring{display:none}
+.nuwo{--ground:#141414}
+.nuwo .words{position:absolute;inset:auto var(--pad) 68px;display:flex;justify-content:space-between;align-items:flex-end;gap:24px 6cqw}
+.nuwo h2{font-size:clamp(44px,8cqw,120px);line-height:.8;font-weight:800;font-stretch:75%;color:#eb6e5a}
+.nuwo p{font-size:16px;font-stretch:75%;max-width:46ch}
+.nuwo .visit{font-size:16px;font-stretch:75%}
+
+/* Mood: two doors that close into one picture */
+.mood{--ground:#d0d2d3}
+.doors{position:absolute;inset:0}
+.mood .half{position:absolute;inset:0 auto 0 0;width:50.05%;overflow:hidden;background:#c9cccd;transition:width .7s cubic-bezier(.2,.7,.2,1)}
+.mood .half+.half{left:auto;right:0;background:#c3c3c9}
+.mood img{width:100%;height:100%;object-fit:cover;object-position:50% 12%;display:block}
+.mood .half+.half img{object-position:50% 0}
+.mood h2{position:absolute;left:0;right:0;top:min(var(--mood-top,72%),calc(var(--words-top,100%) - 22px - .2em));translate:0 -58%;text-align:center;font-size:clamp(92px,17cqw,260px);line-height:.9;font-weight:560;font-variation-settings:"opsz" 30;letter-spacing:-.03em;pointer-events:none;text-shadow:0 0 .07em #f2f1efd0,0 0 .22em #f2f1ef99}
+.mood .words{position:absolute;inset:auto 50% 60px 0;pointer-events:none}
+.mood .words>div{padding:0 var(--pad)}
+.mood .words a{pointer-events:auto}
+.mood p{font-size:17px;font-weight:550;max-width:46ch}
+.mood .edge{position:absolute;inset:auto 0 0;height:4px;background:#b08d2e;opacity:0}
+
+/* Kloser: found underneath once the roof is off */
+.kloser{--ground:#f3f3f3}
+.kloser .media,.kloser .fade{position:absolute;inset:-3cqh 0 auto;width:100%;height:auto;aspect-ratio:16/10;min-height:calc(100% - 120px)}
+.kloser .fade{display:block;opacity:0;pointer-events:none;object-fit:cover}
+.kloser .panel{position:absolute;inset:auto 0 0;background:#fff;padding:20px var(--pad) 60px;display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:10px 5cqw;align-items:center}
+.kloser h2{font-size:clamp(46px,6.4cqw,96px);line-height:.95;font-weight:650;letter-spacing:-.03em}
+.services{display:flex;flex-wrap:wrap;gap:0 22px;font-size:17px;font-weight:600}
+.services button{min-height:44px;border-bottom:3px solid transparent}
+.services button:hover{border-color:#cfc39c}
+.services [aria-pressed=true]{border-color:#b08d2e}
+
+/* ---------- Without JavaScript: the pieces one under another ---------- */
+html:not(.js) .stage{background:#141414}
+html:not(.js) .bar{background:#141414}
+html:not(.js) .index{background:#141414;color:#fff6d8}
+html:not(.js) .room{min-height:min(100svh,62.5vw + 220px)}
+html:not(.js) .mood .words{background:#e4e4e6;inset:auto 0 0;padding:14px 0 20px}
+html:not(.js) .kloser .panel{position:relative;margin-top:calc(min(100svh,62.5vw + 220px) - 260px)}
+html:not(.js) .kloser{min-height:0}
+
+/* ---------- With JavaScript: one stage, four doors ---------- */
+html.js .cr{position:relative;height:calc((1.45 * 3 + 1) * 100svh)}
+html.js .stage{position:sticky;top:0;height:100svh;overflow:hidden;container-type:size}
+html.js .bar{position:absolute;z-index:20;inset:0 0 auto;pointer-events:none}
+html.js .bar>*{pointer-events:auto}
+html.js .index{position:absolute;z-index:20;inset:auto 0 0}
+html.js .rooms{position:absolute;inset:0}
+html.js .room{position:absolute;inset:0;min-height:0}
+html.js .room:not(.near) :is(.still,.doors){display:none}
+html.js .ummel{z-index:1}
+html.js .ring{display:block;position:absolute;inset:0;z-index:2;background:#eb6e5a;visibility:hidden}
+html.js .nuwo{z-index:3;clip-path:ellipse(0 0 at 50% 46%)}
+html.js .kloser{z-index:4;clip-path:inset(50%)}
+html.js .mood{z-index:5;--ground:transparent;clip-path:inset(50%);transform-origin:100% 100%}
+html.js .mood h2,html.js .mood .words{opacity:0}
+html.js .mood .half:first-child{transform:translateY(-100%)}
+html.js .mood .half+.half{transform:translateY(100%)}
+
+@container (max-width:759px){
+  .bar h1,.switch,.index{font-size:15px}
+  .switch,.tools{gap:16px}
+  .index{column-gap:16px}
+  .room p,.visit,.day,.services{font-size:15px}
+  .nuwo p,.nuwo .visit{font-size:14px}
+  .mood p{font-size:16px}
+  .kloser .panel{gap:4px 24px;padding-top:14px}
+}
+@container (max-width:559px){
+  /* Martian Mono is wide even at 75%: one size down keeps the header on one row at 390 */
+  .stage[data-now=nuwo] .bar :is(h1,.switch){font-size:13px}
+  .stage[data-now=nuwo] :is(.switch,.tools){gap:12px}
+  /* the sun rises right behind the first line on phones: the sea darkens under the text */
+  .ummel .sea{grid-template-columns:auto minmax(0,1fr);gap:0 20px;padding:10px var(--pad) 0;inset-inline:0;background:linear-gradient(#02201f00,#02201fc4 26px)}
+  .ummel .sea>div{display:contents}
+  .ummel .sea p{grid-column:1/-1;line-height:1.4}
+  .ummel .day{grid-template-columns:auto minmax(0,1fr);gap:12px;align-items:center}
+  .nuwo .words{display:block}.nuwo h2{margin-bottom:16px}
+  .mood .words{inset:auto 0 0;padding:14px 0 58px;background:#e4e4e6}
+  .kloser .panel{grid-template-columns:1fr}
+  .index{column-gap:14px}.index .more{display:none}
+}
+@container (max-width:379px){
+  .bar h1,.switch,.index{font-size:13px}
+  .index{column-gap:10px;padding-inline:12px}
+  .switch,.tools{gap:10px}
+  .bar{column-gap:10px;padding-inline:12px}
+  .stage[data-now=nuwo] .bar :is(h1,.switch){font-size:12px}
+  .stage[data-now=nuwo] :is(.bar,.switch,.tools){column-gap:6px}
+  .stage[data-now=nuwo] .bar{padding-inline:10px}
+}
+@container (min-width:560px) and (max-height:700px){
+  .ummel .sea{grid-template-columns:minmax(0,1.7fr) minmax(0,1fr);padding-top:10px}
+  .ummel .sea p{font-size:15px;line-height:1.4;max-width:62ch}
+}
+
+/* Tall screens get the recordings framed for them. Ummel's sun keeps to the
+   middle and right of the picture there, so the name stands upright along the
+   left edge instead of lying on the horizon. */
+@container (max-aspect-ratio:9/10){
+  .ummel h2{left:auto;right:auto;inset-inline-start:calc(var(--pad) - .1em);bottom:calc(100% - var(--horizon) + 2px);writing-mode:vertical-rl;rotate:180deg;font-size:min(23cqw,calc((var(--horizon) - 92px) / 4.75));line-height:.8;margin:0}
+  .ummel .haze{display:block;position:absolute;inset:0 0 auto;height:120px;background:linear-gradient(#02201fe6 0 56px,#02201f00);pointer-events:none}
+  .nuwo .media{height:auto;aspect-ratio:760/800;top:max(56px,9cqh);-webkit-mask:linear-gradient(transparent,#000 12% 88%,transparent);mask:linear-gradient(transparent,#000 12% 88%,transparent)}
+  .kloser .media,.kloser .fade{min-height:0;aspect-ratio:1120/896;top:52px}
+  .mood h2{--mood-top:62%}
+}
+@media (prefers-reduced-motion:reduce){.mood .half{transition:none}}
