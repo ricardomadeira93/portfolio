@@ -4,6 +4,7 @@ import { useEffect, useRef } from "react"
 import { creativeCopy, creativePath, pieces, switchLabels } from "@/lib/creative"
 import { localePath, type SiteLanguage } from "@/lib/site"
 import { CreativeLanguage } from "./creative-language"
+import { InvisibleTitle } from "./invisible-title"
 
 const media = (name: string) => `/creative/media/${name}`
 // The phone recordings are framed for a tall screen; this query and the
@@ -11,19 +12,29 @@ const media = (name: string) => `/creative/media/${name}`
 const tall = "(max-aspect-ratio: 9/10)"
 const STEP = 1.45 // stage heights of scrolling between two pieces
 
-function Still({ name, className }: { name: string; className?: string }) {
+// first: the piece people see on arrival, its still fetched at once. off: it has a
+// second still, shown instead when motion is reduced.
+function Still({ name, className, first, off }: { name: string; className?: string; first?: boolean; off?: boolean }) {
   return (
     <picture className={className}>
+      {off && <source media={`(prefers-reduced-motion: reduce) and ${tall}`} srcSet={media(`${name}-m-off.webp`)} />}
+      {off && <source media="(prefers-reduced-motion: reduce)" srcSet={media(`${name}-d-off.webp`)} />}
       <source media={tall} srcSet={media(`${name}-m.webp`)} />
-      <img src={media(`${name}-d.webp`)} alt="" decoding="async" loading={name === "ummel" ? "eager" : "lazy"} />
+      <img
+        src={media(`${name}-d.webp`)}
+        alt=""
+        decoding="async"
+        loading={first ? "eager" : "lazy"}
+        fetchPriority={first ? "high" : undefined}
+      />
     </picture>
   )
 }
 
-function Scene({ name, loop }: { name: string; loop?: boolean }) {
+function Scene({ name, loop, first, off }: { name: string; loop?: boolean; first?: boolean; off?: boolean }) {
   return (
     <div className="media" aria-hidden="true">
-      <Still name={name} className="still" />
+      <Still name={name} className="still" first={first} off={off} />
       <video muted playsInline loop={loop} preload="none" tabIndex={-1} data-name={name} />
     </div>
   )
@@ -31,7 +42,7 @@ function Scene({ name, loop }: { name: string; loop?: boolean }) {
 
 export function CreativePage({ language, fonts }: { language: SiteLanguage; fonts: string[] }) {
   const root = useRef<HTMLDivElement>(null)
-  const { ummel, nuwo, kloser } = pieces
+  const { invisibleMan: im, nuwo, kloser } = pieces
   const t = creativeCopy
 
   useEffect(() => {
@@ -42,7 +53,7 @@ export function CreativePage({ language, fonts }: { language: SiteLanguage; font
 
   return (
     <div className="cr" ref={root}>
-      <div className="stage" data-now="ummel">
+      <div className="stage" data-now="invisible-man">
         <header className="bar">
           <h1>
             Ricardo Madeira<span className="vh">: {t.heading[language]}</span>
@@ -59,22 +70,19 @@ export function CreativePage({ language, fonts }: { language: SiteLanguage; font
         </header>
 
         <main id="main" className="rooms">
-          <section className="room ummel" id="ummel" data-i="0" aria-labelledby="h-ummel">
-            <Scene name="ummel" />
-            <div className="haze" />
-            <div className="night" />
-            <h2 id="h-ummel">{ummel.name}</h2>
-            <div className="sea">
+          <section className="room im near" id="invisible-man" data-i="0" aria-labelledby="h-im">
+            <Scene name="invisible-man" loop first off />
+            <div className="words">
+              <h2 id="h-im">
+                <InvisibleTitle />
+                <span className="vh">{im.name}</span>
+              </h2>
               <div>
-                <p>{ummel.text[language]}</p>
-                <a className="visit" href={ummel.url} target="_blank" rel="noopener">
-                  {ummel.visit[language]}
+                <p>{im.text[language]}</p>
+                <a className="visit" href={im.url} target="_blank" rel="noopener">
+                  {im.visit[language]}
                 </a>
               </div>
-              <label className="day js-only">
-                <span>{ummel.sun[language]}</span>
-                <input type="range" min="0" max="1000" defaultValue="0" aria-valuetext={ummel.hours[language][0]} />
-              </label>
             </div>
           </section>
 
@@ -117,8 +125,8 @@ export function CreativePage({ language, fonts }: { language: SiteLanguage; font
         </main>
 
         <nav className="index" aria-label={t.pieces[language]}>
-          {[ummel, nuwo, kloser].map((piece, i) => (
-            <a key={piece.name} href={`#${piece.name.toLowerCase()}`} data-go={i} aria-current={i === 0 ? "true" : undefined}>
+          {[im, nuwo, kloser].map((piece, i) => (
+            <a key={piece.id} href={`#${piece.id}`} data-go={i} aria-current={i === 0 ? "true" : undefined}>
               {piece.name}
             </a>
           ))}
@@ -138,8 +146,9 @@ function run(track: HTMLDivElement, language: SiteLanguage, fonts: string[]) {
   const $ = <T extends Element = HTMLElement>(s: string) => track.querySelector(s) as T
   const $$ = <T extends Element = HTMLElement>(s: string) => [...track.querySelectorAll(s)] as T[]
   const stage = $(".stage")
-  const room = { ummel: $(".ummel"), nuwo: $(".nuwo"), kloser: $(".kloser") }
-  const names = ["ummel", "nuwo", "kloser"] as const
+  const room = { im: $(".im"), nuwo: $(".nuwo"), kloser: $(".kloser") }
+  const order = [room.im, room.nuwo, room.kloser]
+  const names = ["invisible-man", "nuwo", "kloser"] as const
   const ring = $(".ring")
   const calm = matchMedia("(prefers-reduced-motion: reduce)")
   const narrow = matchMedia(tall)
@@ -172,19 +181,35 @@ function run(track: HTMLDivElement, language: SiteLanguage, fonts: string[]) {
     if (v.dataset.file === file) return
     const at = v.currentTime
     v.dataset.file = file
+    v.closest(".media")?.classList.remove("ready") // the still stays in front until the new file has a picture
     v.src = media(file)
     v.preload = "auto"
     if (at) on(v, "loadedmetadata", () => (v.currentTime = at), { once: true })
   }
+  // With motion reduced The Invisible Man stands with his bandages off, as his still does: the
+  // video only replaces the still once it has been moved to that moment.
+  const OFF = 5.5 // seconds: the middle of the hold with nobody in the clothes
+  // A seek asked for before the picture has loaded can land at the start (seen in WebKit), so
+  // a missed one is asked for again, a few times at most.
   videos.forEach((v) => {
     on(v, "error", () => source(v, false), { once: true }) // AV1 refused after all: fall back
-    on(v, "loadeddata", () => v.closest(".media")?.classList.add("ready"))
+    let tries = 0
+    const show = () => {
+      if (v.readyState < 2 || v.seeking) return
+      if (calm.matches && v.dataset.name === "invisible-man" && Math.abs(v.currentTime - OFF) > 0.05) {
+        if (tries++ < 3) v.currentTime = OFF
+        return
+      }
+      v.closest(".media")?.classList.add("ready")
+    }
+    on(v, "loadeddata", show)
+    on(v, "seeked", show)
   })
   function bring(i: number) {
     if (near.has(i)) return
     near.add(i)
-    room[names[i]].classList.add("near")
-    const v = room[names[i]].querySelector("video")
+    order[i].classList.add("near")
+    const v = order[i].querySelector("video")
     if (v) source(v)
     if (fonts[i]) document.fonts?.load(`16px ${fonts[i]}`).catch(() => {})
   }
@@ -192,24 +217,94 @@ function run(track: HTMLDivElement, language: SiteLanguage, fonts: string[]) {
   function layout() {
     S = stage.clientHeight
     W = stage.clientWidth
-    // the painted horizon sits at 71.5% of the wide recording and 65% of the tall one; follow it through the cover crop
-    const [aspect, line] = narrow.matches ? [950 / 1688, 0.65] : [1920 / 1200, 0.715]
-    const h = Math.max(S, W / aspect)
-    room.ummel.style.setProperty("--horizon", `${(S - h) / 2 + line * h}px`)
-    spots = []
+    boxes = []
     videos.forEach((v) => v.dataset.file && source(v))
     render()
   }
 
   const top = () => track.getBoundingClientRect().top + window.scrollY
 
-  // The middle of each corner word on the stage, measured once per layout and change of face.
-  let spots: [number, number][] = []
+  // Each corner word's box on the stage, measured once per layout and change of face,
+  // and the ink that reads on The Invisible Man behind it
+  type Box = [number, number, number, number]
+  let boxes: Box[] = []
+  let dark: boolean[] = []
+  let mixed: boolean[] = [] // neither ink reads over the whole box: it straddles the coat's edge
   const place = () => {
     const box = stage.getBoundingClientRect()
-    spots = corners.map((e) => {
+    const at = (e: Element): Box => {
       const r = e.getBoundingClientRect()
-      return [r.left + r.width / 2 - box.left, r.top + r.height / 2 - box.top]
+      return [r.left - box.left, r.top - box.top, r.width, r.height]
+    }
+    boxes = corners.map(at)
+    const m = at(room.im.querySelector(".media") as Element)
+    const read = boxes.map((b) => darkReads(b, m))
+    dark = read.map(([d]) => d)
+    mixed = read.map(([, worst]) => worst < 4.5)
+  }
+
+  // The Invisible Man is black on the left and yellow on the right, with a black coat in the
+  // yellow. Each corner word over him takes the ink that reads best on what lies under it, read
+  // off his two stills (bandaged, and with the hat lifted when they are off) where the cover crop
+  // puts them. Off the picture is the stage's own black.
+  const PAPER = "#f2dcbb"
+  const BLACK = "#0e110c"
+  const linear = (c: number) => ((c /= 255) <= 0.04045 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4)
+  const lumOf = (r: number, g: number, b: number) => 0.2126 * linear(r) + 0.7152 * linear(g) + 0.0722 * linear(b)
+  const LP = lumOf(0xf2, 0xdc, 0xbb)
+  const LB = lumOf(0x0e, 0x11, 0x0c)
+  const contrast = (a: number, b: number) => (Math.max(a, b) + 0.05) / (Math.min(a, b) + 0.05)
+  type Pixels = { data: Uint8ClampedArray; w: number; h: number }
+  let under: Pixels[] = []
+  function darkReads([l, t, w, h]: Box, [ml, mt, mw, mh]: Box): [boolean, number] {
+    if (!under.length) return [false, 99]
+    const { w: iw, h: ih } = under[0]
+    const s = Math.max(mw / iw, mh / ih)
+    const ox = ml + (mw - iw * s) / 2
+    const oy = mt + (narrow.matches ? 0 : (mh - ih * s) / 2) // the tall cut keeps its top edge
+    const lums: number[] = []
+    for (let y = t; y <= t + h; y += 2)
+      for (let x = l; x <= l + w; x += 2) {
+        const u = Math.floor((x - ox) / s)
+        const v = Math.floor((y - oy) / s)
+        const inside = x >= ml && x < ml + mw && y >= mt && y < mt + mh && u >= 0 && v >= 0 && u < iw && v < ih
+        if (!inside) lums.push(LB)
+        else for (const p of under) lums.push(lumOf(p.data[(v * iw + u) * 4], p.data[(v * iw + u) * 4 + 1], p.data[(v * iw + u) * 4 + 2]))
+      }
+    // compare the two inks where each reads worst: the tenth percentile of contrast over the box
+    const worst = (ink: number) => lums.map((q) => contrast(ink, q)).sort((a, b) => a - b)[Math.floor(lums.length / 10)]
+    const [b, p] = [worst(LB), worst(LP)]
+    return [b > p, Math.max(b, p)]
+  }
+  // a word that crosses two grounds carries its own: light ink with a tight dark outline
+  const OUTLINE = "1px 1px 0 #0e110c, -1px 1px 0 #0e110c, 1px -1px 0 #0e110c, -1px -1px 0 #0e110c, 0 0 3px #0e110c, 0 0 8px #0e110c"
+  const stills = new Set<string>()
+  function sample() {
+    const shown = room.im.querySelector<HTMLImageElement>(".still img")?.currentSrc
+    if (!shown) return
+    const base = shown.replace("-off.webp", ".webp")
+    const files = [base, base.replace(".webp", "-off.webp")]
+    if (files.every((f) => stills.has(f))) return
+    files.forEach((f) => stills.add(f))
+    under = []
+    files.forEach((file) => {
+      const img = new Image()
+      img.src = file
+      img
+        .decode()
+        .then(() => {
+          // a quarter of the recording's size is plenty to tell black from yellow
+          const c = document.createElement("canvas")
+          c.width = Math.round(img.naturalWidth / 4)
+          c.height = Math.round(img.naturalHeight / 4)
+          const g = c.getContext("2d", { willReadFrequently: true })
+          if (!g) return
+          g.drawImage(img, 0, 0, c.width, c.height)
+          under = [...under.filter((p) => p.w === c.width), { data: g.getImageData(0, 0, c.width, c.height).data, w: c.width, h: c.height }]
+          boxes = []
+          render()
+        })
+        .catch(() => {})
     })
   }
 
@@ -237,16 +332,37 @@ function run(track: HTMLDivElement, language: SiteLanguage, fonts: string[]) {
     $(".edge").style.opacity = roof > 0 ? "1" : "0"
     room.kloser.style.clipPath = roof > 0 ? "none" : "inset(50%)"
 
-    // meanwhile each corner word takes the ink of the piece under it: white while the dark roof
-    // still covers it, Kloser's black once the roof has cleared it. A halo in the other piece's
-    // colour carries the word over NUWO's logo and over the edge as it crosses
+    // meanwhile each corner word takes the ink of the piece under it. Over The Invisible Man:
+    // the ink read off his stills, or NUWO's white once the oval has reached the word. During the
+    // roof: white while the dark roof still covers it, Kloser's black once the roof has cleared it.
+    // A halo in the other colour carries the word over the edges as it crosses
     const mid = roof > 0 && roof < 1
-    if (mid && !spots.length) place()
+    const first = !mid && oval < 1 && under.length > 0
+    if ((mid || first) && !boxes.length) place()
     corners.forEach((e, k) => {
-      if (!mid) return (e.style.color = e.style.textShadow = "")
+      if (!mid && !first) return (e.style.color = e.style.textShadow = "")
+      const cx = boxes[k][0] + boxes[k][2] / 2
+      const cy = boxes[k][1] + boxes[k][3] / 2
+      if (first) {
+        // how many of the word's four corners the oval has reached
+        const [l, t, w, h] = boxes[k]
+        const inOval = (x: number, y: number) => oval > 0 && ((x - W / 2) / rx) ** 2 + ((y - 0.46 * S) / ry) ** 2 <= 1
+        const reached = [inOval(l, t), inOval(l + w, t), inOval(l, t + h), inOval(l + w, t + h)].filter(Boolean).length
+        if (reached === 4) {
+          e.style.color = "#fff"
+          e.style.textShadow = ""
+        } else if (reached || mixed[k]) {
+          e.style.color = reached ? "#fff" : PAPER
+          e.style.textShadow = OUTLINE
+        } else {
+          e.style.color = dark[k] ? BLACK : PAPER
+          e.style.textShadow = dark[k] ? "0 0 1px #f6d030, 0 0 4px #f6d030" : "0 0 1px #0e110c, 0 0 4px #0e110c, 0 0 10px #0e110c"
+        }
+        return
+      }
       // the word's middle, carried back through NUWO's transform onto the roof as it was
-      const dx = spots[k][0] - W
-      const dy = spots[k][1] - S - lift
+      const dx = cx - W
+      const dy = cy - S - lift
       const across = Math.cos(tip) * dx + Math.sin(tip) * dy
       const down = Math.cos(tip) * dy - Math.sin(tip) * dx
       const roofed = down <= 0 && across >= -W
@@ -258,7 +374,7 @@ function run(track: HTMLDivElement, language: SiteLanguage, fonts: string[]) {
     if (n !== now) {
       now = n
       stage.dataset.now = names[n]
-      spots = [] // the header and index change face with the piece
+      boxes = [] // the header and index change face with the piece
       $$("[data-go]").forEach((a, i) => (i === n ? a.setAttribute("aria-current", "true") : a.removeAttribute("aria-current")))
       play()
     }
@@ -294,55 +410,17 @@ function run(track: HTMLDivElement, language: SiteLanguage, fonts: string[]) {
     }
   })
 
-  // Ummel: the day plays by itself until someone takes hold of the sun
-  const sky = $<HTMLVideoElement>(".ummel video")
-  const sun = $<HTMLInputElement>(".day input")
-  const night = $(".night")
-  const hours = pieces.ummel.hours[language]
-  let held = false
-  let dusk = 0
-  const hour = (v: number) => hours[v < 0.12 ? 0 : v < 0.38 ? 1 : v < 0.62 ? 2 : v < 0.86 ? 3 : 4]
-  // the sea's and the sky's colour through the day (medians of the bottom third and the top 8% of the
-  // phone recording, halved): on phones the shade under the words and the one under the header follow
-  // them, green in the morning, brown at sunset
-  const seas = [[11, 20, 16], [14, 28, 16], [8, 27, 16], [6, 30, 20], [13, 24, 16], [16, 17, 16], [16, 16, 10], [18, 16, 6], [22, 16, 3], [18, 10, 1]]
-  const skies = [[7, 14, 14], [3, 17, 17], [17, 32, 17], [17, 33, 22], [17, 32, 17], [19, 25, 17], [32, 24, 15], [32, 18, 10], [18, 14, 7], [22, 10, 3]]
-  const tint = (v: number) => {
-    const x = Math.min(1, Math.max(0, v)) * (seas.length - 1)
-    const i = Math.floor(x)
-    const j = Math.ceil(x)
-    const mix = (t: number[][]) => t[i].map((c, k) => Math.round(c + (t[j][k] - c) * (x - i))).join(" ")
-    room.ummel.style.setProperty("--sea", mix(seas))
-    room.ummel.style.setProperty("--sky", mix(skies))
+  // The Invisible Man: the bandages come off and wind back on by themselves, on a loop.
+  // With motion reduced he stands with them off, as the still under him does.
+  const film = $<HTMLVideoElement>(".im video")
+  const unwrapped = () => {
+    if (calm.matches && film.readyState >= 1) film.currentTime = OFF
   }
-  on(sky, "loadedmetadata", () => (sky.playbackRate = 0.55))
-  on(sun, "input", () => {
-    held = true
-    night.style.opacity = "0"
-    cancel(dusk)
-    sky.pause()
-    if (sky.duration) sky.currentTime = (Number(sun.value) / 1000) * (sky.duration - 0.05)
-    sun.setAttribute("aria-valuetext", hour(Number(sun.value) / 1000))
-    tint(Number(sun.value) / 1000)
-  })
-  on(sky, "timeupdate", () => {
-    if (held || !sky.duration) return
-    const v = sky.currentTime / sky.duration
-    sun.value = String(v * 1000)
-    sun.setAttribute("aria-valuetext", hour(v))
-    tint(v)
-  })
-  on(sky, "ended", () => {
-    if (held) return
-    dusk = later(() => {
-      night.style.transition = "opacity 1.4s"
-      night.style.opacity = "1"
-      dusk = later(() => {
-        sky.currentTime = 0
-        night.style.opacity = "0"
-        play()
-      }, 1500)
-    }, 2200)
+  on(film, "loadedmetadata", unwrapped)
+  on(room.im.querySelector(".still img") as HTMLImageElement, "load", sample)
+  document.fonts?.ready.then(() => {
+    boxes = []
+    render()
   })
 
   // Kloser: four recorded jobs of 34 frames, each starting where the one before it ends.
@@ -406,7 +484,7 @@ function run(track: HTMLDivElement, language: SiteLanguage, fonts: string[]) {
   const spin = $<HTMLVideoElement>(".nuwo video")
   function play() {
     const go = (v: HTMLVideoElement, yes: boolean) => (yes && !paused ? v.play().catch(() => {}) : v.pause())
-    go(sky, now === 0 && !held)
+    go(film, now === 0)
     go(spin, now === 1)
     cancel(rest)
     if (now === 2 && !chosen && !paused) rest = later(() => job((seg + 1) % 4), 900)
@@ -420,15 +498,15 @@ function run(track: HTMLDivElement, language: SiteLanguage, fonts: string[]) {
   }
   on(pause, "click", () => {
     paused = !paused
-    if (!paused) {
-      held = false
-      chosen = false
-    }
+    if (!paused) chosen = false
     label()
     play()
   })
   on(calm, "change", () => {
     paused = calm.matches
+    unwrapped()
+    stills.clear()
+    sample()
     label()
     render()
     play()
@@ -437,6 +515,7 @@ function run(track: HTMLDivElement, language: SiteLanguage, fonts: string[]) {
   bring(0)
   label()
   layout()
+  sample()
   // a link to /creative#kloser opens on that piece
   const start = names.indexOf(location.hash.slice(1) as (typeof names)[number])
   if (start > 0) go(start, true)

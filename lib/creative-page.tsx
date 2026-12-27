@@ -18,7 +18,7 @@ const shareImage = {
   url: "/creative/share.jpg",
   width: 1200,
   height: 630,
-  alt: "Ummel, NUWO and Kloser: three sites by Ricardo Madeira",
+  alt: "The Invisible Man, NUWO and Kloser: three sites by Ricardo Madeira",
 }
 
 export function creativeMetadata(language: SiteLanguage): Metadata {
@@ -36,7 +36,7 @@ export function creativeMetadata(language: SiteLanguage): Metadata {
 }
 
 const labels: Record<(typeof pieceOrder)[number], string> = {
-  ummel: "Website",
+  invisibleMan: "Website",
   nuwo: "Website concept",
   kloser: "Website prototype",
 }
@@ -64,7 +64,7 @@ export function CreativeRoute({ language }: { language: SiteLanguage }) {
                 name: pieces[id].name,
                 genre: labels[id],
                 description: pieces[id].text[language],
-                url: pieces[id].url,
+                url: pieces[id].url.startsWith("/") ? siteUrl + pieces[id].url : pieces[id].url,
                 creator: { "@id": person["@id"] },
               },
             })),

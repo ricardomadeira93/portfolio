@@ -1,17 +1,17 @@
 import { Analytics } from "@vercel/analytics/next"
-import { Archivo, Martian_Mono, Urbanist } from "next/font/google"
+import { Libre_Franklin, Martian_Mono, Urbanist } from "next/font/google"
 import type { ReactNode } from "react"
 import type { SiteLanguage } from "@/lib/site"
 import "./creative.css"
 
-// One face per piece, each taken from that site. Only Archivo (Ummel, the
-// first piece) is preloaded; the page asks for the others as their piece
-// comes near.
-const archivo = Archivo({ subsets: ["latin"], axes: ["wdth"], variable: "--f-archivo", display: "swap" })
+// One face per piece, each taken from that site. Only Libre Franklin (The
+// Invisible Man, the first piece) is preloaded; the page asks for the
+// others as their piece comes near.
+const franklin = Libre_Franklin({ subsets: ["latin"], variable: "--f-franklin", display: "swap" })
 const martian = Martian_Mono({ subsets: ["latin"], axes: ["wdth"], variable: "--f-martian", display: "swap", preload: false })
 const urbanist = Urbanist({ subsets: ["latin"], variable: "--f-urbanist", display: "swap", preload: false })
 
-export const pieceFonts = [archivo, martian, urbanist].map((font) => font.style.fontFamily)
+export const pieceFonts = [franklin, martian, urbanist].map((font) => font.style.fontFamily)
 
 // Marks the document before the first paint so the stacked no-script layout
 // never flashes before the stage.
@@ -21,7 +21,7 @@ export function CreativeShell({ language, children }: { language: SiteLanguage; 
   return (
     <html
       lang={language}
-      className={[archivo.variable, martian.variable, urbanist.variable].join(" ")}
+      className={[franklin.variable, martian.variable, urbanist.variable].join(" ")}
       suppressHydrationWarning
     >
       <head>

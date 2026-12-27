@@ -21,12 +21,13 @@ The source of my portfolio, [ricardomadeira.dev](https://www.ricardomadeira.dev/
 
 ## The creative page
 
-`/creative` (and `/pt/creative`, `/es/creative`) shows three creative sites, one at a time: Ummel, NUWO and Kloser. Each one fills the screen with its own type and colours, and scrolling opens the next one through a door taken from that site. A Software / Creative switch in both headers moves between the two pages.
+`/creative` (and `/pt/creative`, `/es/creative`) shows three creative sites, one at a time: The Invisible Man, NUWO and Kloser. Each one fills the screen with its own type and colours, and scrolling opens the next one through a door taken from that site. A Software / Creative switch in both headers moves between the two pages.
 
 - **Separate root layout.** The software pages live in `app/(en)/(software)` and `app/[lang]/(software)`; the creative page in the matching `(creative)` groups, with its own shell, fonts and stylesheet (`components/creative/`). Nothing from it loads on the software pages, and moving between the two is a full page load.
 - **Recordings, not live scenes.** Each site is a video recorded from lossless frames, in AV1 with an H.264 fallback for Safari, a desktop and a portrait version, and a still under each one (`public/creative/media/`). Only the first piece loads up front; the others load as they come near.
-- **Interactions.** The sun slider on Ummel scrubs its day, the four job buttons on Kloser play that job, arrow keys and the index move between pieces, and Pause motion stops every video. Reduced motion starts paused.
+- **Interactions.** The four job buttons on Kloser play that job, arrow keys and the index move between pieces, and Pause motion stops every video. Reduced motion starts paused, with The Invisible Man's bandages already off.
 - **Without JavaScript** the three pieces are stacked in order, each with its text and link.
+- **The Invisible Man page** itself is served at `/creative/invisible-man`: one self-contained HTML file with its own fonts, pictures and script, kept as it was made in `app/(en)/(creative)/creative/invisible-man/` and returned by a static route handler.
 - Copy for the three languages is in `lib/creative.ts`.
 
 ## Running it

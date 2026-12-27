@@ -20,7 +20,7 @@ export function CreativeLanguage({ language, label }: { language: SiteLanguage; 
         value={language}
         onChange={(e) => {
           const now = document.querySelector<HTMLElement>(".stage")?.dataset.now
-          const piece = now && now !== "ummel" ? `#${now}` : ""
+          const piece = now && now !== "invisible-man" ? `#${now}` : ""
           window.location.assign(localePath(e.target.value as SiteLanguage, creativePath) + piece)
         }}
       >

@@ -14,10 +14,10 @@ export const creativeCopy = {
     es: "Webs creativas | Ricardo Madeira",
   },
   description: {
-    en: "Three creative websites by Ricardo Madeira: Ummel, a video agency site that lasts one day; NUWO, an uncommissioned shop concept hung in space; and Kloser, a prototype for an engineering firm.",
+    en: "Three creative websites by Ricardo Madeira: The Invisible Man, an unofficial promo page for the 1933 film made from 19th-century engravings; NUWO, an uncommissioned shop concept hung in space; and Kloser, a prototype for an engineering firm.",
     "pt-PT":
-      "Três sites criativos de Ricardo Madeira: Ummel, o site de uma produtora de vídeo que dura um dia; NUWO, um conceito de loja suspenso no espaço que ninguém encomendou; e Kloser, um protótipo para uma empresa de engenharia.",
-    es: "Tres webs creativas de Ricardo Madeira: Ummel, la web de una productora de vídeo que dura un día; NUWO, un concepto de tienda suspendido en el espacio que nadie encargó; y Kloser, un prototipo para una empresa de ingeniería.",
+      "Três sites criativos de Ricardo Madeira: The Invisible Man, uma página promocional não oficial para o filme de 1933, feita com gravuras do século XIX; NUWO, um conceito de loja suspenso no espaço que ninguém encomendou; e Kloser, um protótipo para uma empresa de engenharia.",
+    es: "Tres webs creativas de Ricardo Madeira: The Invisible Man, una página promocional no oficial de la película de 1933, hecha con grabados del siglo XIX; NUWO, un concepto de tienda suspendido en el espacio que nadie encargó; y Kloser, un prototipo para una empresa de ingeniería.",
   },
   heading: {
     en: "Creative websites",
@@ -32,24 +32,20 @@ export const creativeCopy = {
 } satisfies Record<string, Words>
 
 export const pieces = {
-  ummel: {
-    name: "Ummel",
-    url: "https://ummel.vercel.app",
+  invisibleMan: {
+    id: "invisible-man",
+    name: "The Invisible Man",
+    url: "/creative/invisible-man",
     text: {
-      en: "A site for Pedro Boullosa's video agency in Natal, Brazil. It lasts one day: the sun rises when you arrive and has set by the time you reach the end.",
+      en: "An unofficial promo page for the 1933 film, made from 19th-century engravings. As you scroll, his bandages come off and there is nobody underneath.",
       "pt-PT":
-        "Um site para a produtora de vídeo de Pedro Boullosa, em Natal, no Brasil. Dura um dia: o sol nasce quando se entra e já se pôs quando se chega ao fim.",
-      es: "Una web para la productora de vídeo de Pedro Boullosa en Natal, Brasil. Dura un día: el sol sale cuando entras y ya se ha puesto cuando llegas al final.",
+        "Uma página promocional não oficial para o filme O Homem Invisível, de 1933, feita com gravuras do século XIX. Ao fazer scroll, as ligaduras saem e não há ninguém por baixo.",
+      es: "Una página promocional no oficial de la película El hombre invisible, de 1933, hecha con grabados del siglo XIX. Al hacer scroll se le caen las vendas y debajo no hay nadie.",
     },
-    visit: { en: "Visit Ummel", "pt-PT": "Visitar o Ummel", es: "Visitar Ummel" },
-    sun: { en: "Move the sun", "pt-PT": "Mover o sol", es: "Mover el sol" },
-    hours: {
-      en: ["Dawn", "Morning", "Midday", "Afternoon", "Sunset"],
-      "pt-PT": ["Amanhecer", "Manhã", "Meio-dia", "Tarde", "Pôr do sol"],
-      es: ["Amanecer", "Mañana", "Mediodía", "Tarde", "Atardecer"],
-    },
+    visit: { en: "Visit The Invisible Man", "pt-PT": "Visitar The Invisible Man", es: "Visitar The Invisible Man" },
   },
   nuwo: {
+    id: "nuwo",
     name: "NUWO",
     url: "https://nuwo.vercel.app",
     text: {
@@ -61,6 +57,7 @@ export const pieces = {
     visit: { en: "Visit the concept", "pt-PT": "Ver o conceito", es: "Ver el concepto" },
   },
   kloser: {
+    id: "kloser",
     name: "Kloser",
     url: "https://klose-omega.vercel.app",
     text: {
@@ -85,4 +82,4 @@ export const pieces = {
 } as const
 
 export type PieceId = keyof typeof pieces
-export const pieceOrder: PieceId[] = ["ummel", "nuwo", "kloser"]
+export const pieceOrder: PieceId[] = ["invisibleMan", "nuwo", "kloser"]

@@ -1,10 +1,12 @@
 import type { MetadataRoute } from "next"
 import { aorusCasePath, caseDraft } from "@/lib/aorus-case"
+import { pieces } from "@/lib/creative"
 import { creativePath } from "@/lib/portfolio-switch"
 import { projectSlugs } from "@/lib/projects"
 import { caseStudy, languages, localePath, siteUrl } from "@/lib/site"
 
-// Every page in every language, each with hreflang links to its translations.
+// Every page in every language, each with hreflang links to its translations,
+// and the one page that has no translations.
 export default function sitemap(): MetadataRoute.Sitemap {
   const pages = [
     { path: "/", changeFrequency: "monthly" as const, priority: 1 },
@@ -20,7 +22,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     ...(caseDraft ? [] : [{ path: aorusCasePath, changeFrequency: "monthly" as const, priority: 0.8 }]),
   ]
 
-  return pages.flatMap(({ path, changeFrequency, priority }) =>
+  const translated = pages.flatMap(({ path, changeFrequency, priority }) =>
     languages.map((language) => ({
       url: siteUrl + localePath(language, path),
       changeFrequency,
@@ -30,4 +32,10 @@ export default function sitemap(): MetadataRoute.Sitemap {
       },
     }))
   )
+
+  // The Invisible Man tribute page exists in English only.
+  return [
+    ...translated,
+    { url: siteUrl + pieces.invisibleMan.url, changeFrequency: "yearly" as const, priority: 0.6 },
+  ]
 }

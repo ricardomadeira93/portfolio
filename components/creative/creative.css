@@ -18,9 +18,9 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
 @media (prefers-reduced-motion:no-preference){html.js{scroll-behavior:auto}}
 
 /* The stage wears the clothes of whichever piece is open: type and ink both change. */
-.stage{--pad:clamp(16px,3cqw,44px);position:relative;color:var(--ink);font-family:var(--face);background:#02201f;container-type:inline-size}
-.stage,.room{--ink:#fff6d8;--face:var(--f-archivo),sans-serif}
-.stage[data-now=ummel],.ummel{--ink:#fff6d8;--face:var(--f-archivo),sans-serif}
+.stage{--pad:clamp(16px,3cqw,44px);position:relative;color:var(--ink);font-family:var(--face);background:#0e110c;container-type:inline-size}
+.stage,.room{--ink:#f2dcbb;--face:var(--f-franklin),sans-serif}
+.stage[data-now=invisible-man],.im{--ink:#f2dcbb;--face:var(--f-franklin),sans-serif}
 .stage[data-now=nuwo],.nuwo{--ink:#fff;--face:var(--f-martian),monospace}
 .stage[data-now=nuwo] :is(.bar,.index){font-stretch:75%}
 .stage[data-now=kloser],.kloser{--ink:#171717;--face:var(--f-urbanist),sans-serif}
@@ -41,7 +41,7 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
 .lang:has(select:focus:not(:focus-visible)){outline:none}
 
 .index{display:flex;flex-wrap:wrap;align-items:center;gap:0 clamp(14px,3cqw,40px);padding:6px var(--pad) 8px;font-size:17px}
-.index a,.index button{display:inline-flex;align-items:center;min-height:44px;text-decoration:none}
+.index a,.index button{display:inline-flex;align-items:center;min-height:44px;text-decoration:none;white-space:nowrap}
 .index button{margin-left:auto;white-space:nowrap}
 html:not(.js) .js-only{display:none!important}
 
@@ -54,18 +54,12 @@ html:not(.js) .js-only{display:none!important}
 .room p{font-size:17px;line-height:1.5;max-width:44ch;text-wrap:pretty}
 .visit{display:inline-flex;align-items:center;min-height:44px;font-size:17px;font-weight:700;text-decoration:underline;text-underline-offset:5px;text-decoration-thickness:2px}
 
-/* Ummel: the name stands on the horizon line, the sea holds the words */
-.ummel{--ground:#02201f;--horizon:71.5svh;--sea:11 20 16;--sky:7 14 14}
-.ummel .night{position:absolute;inset:0;background:#0b0304;opacity:0;pointer-events:none}
-.ummel .haze{display:none}
-.ummel h2{position:absolute;left:var(--pad);bottom:calc(100% - var(--horizon));font-size:10.6cqw;line-height:.715;font-weight:850;font-stretch:125%;letter-spacing:-.02em;margin-left:-.05em;text-transform:uppercase;text-shadow:0 0 .12em #02201f8c,0 0 .4em #02201f59}
-.ummel .sea{position:absolute;inset:var(--horizon) var(--pad) 60px;display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:8px 6cqw;align-content:start;padding-top:18px}
-.day{color:#fff;display:grid;gap:4px;font-size:17px;font-weight:600}
-.day input{appearance:none;width:100%;height:44px;background:none;cursor:grab;color:inherit;margin:0}
-.day input::-webkit-slider-runnable-track{height:2px;background:currentColor}
-.day input::-moz-range-track{height:2px;background:currentColor}
-.day input::-webkit-slider-thumb{appearance:none;width:26px;height:26px;margin-top:-12px;border-radius:50%;background:#ffb21a}
-.day input::-moz-range-thumb{width:26px;height:26px;border:0;border-radius:50%;background:#ffb21a}
+/* The Invisible Man: black on the left and his yellow on the right, as the film's page opens.
+   The title and words stand on the black */
+.im{--ground:#0e110c}
+.im .words{position:absolute;inset:64px auto 72px var(--pad);width:min(45cqw - var(--pad),760px);display:flex;flex-direction:column;justify-content:center;gap:clamp(14px,3cqh,32px)}
+.im h2{line-height:0}
+.im h2 svg{display:block;width:100%;height:auto;max-height:calc(100cqh - 360px);aspect-ratio:743/519;overflow:visible}
 
 /* NUWO: arrives through its own oval */
 .ring{display:none}
@@ -94,6 +88,16 @@ html:not(.js) .index{background:#141414;color:#fff6d8}
 html:not(.js) .room{min-height:min(100svh,62.5vw + 220px)}
 html:not(.js) .kloser .panel{position:relative;margin-top:calc(min(100svh,62.5vw + 220px) - 260px)}
 html:not(.js) .kloser{min-height:0}
+/* the stage is no size container here, so a tall screen is asked of the viewport:
+   The Invisible Man's words go above him, as they do with JavaScript */
+@media (max-aspect-ratio:9/10){
+  html:not(.js) .im{display:flex;flex-direction:column}
+  html:not(.js) .im .words{position:relative;inset:auto;width:auto;display:block;padding:24px var(--pad) 14px}
+  html:not(.js) .im h2{margin-bottom:12px}
+  html:not(.js) .im h2 svg{max-height:none}
+  html:not(.js) .im .media{position:relative;inset:auto;height:auto;aspect-ratio:860/1000;order:1}
+  html:not(.js) .im .media img{object-position:50% 0}
+}
 
 /* ---------- With JavaScript: one stage, two doors ---------- */
 html.js .cr{position:relative;height:calc((1.45 * 2 + 1) * 100svh)}
@@ -104,16 +108,22 @@ html.js .index{position:absolute;z-index:20;inset:auto 0 0}
 html.js .rooms{position:absolute;inset:0}
 html.js .room{position:absolute;inset:0;min-height:0}
 html.js .room:not(.near) .still{display:none}
-html.js .ummel{z-index:1}
+html.js .im{z-index:1}
 html.js .kloser{z-index:2;clip-path:inset(50%)}
 html.js .ring{display:block;position:absolute;inset:0;z-index:3;background:#eb6e5a;visibility:hidden}
 html.js .nuwo{z-index:4;clip-path:ellipse(0 0 at 50% 46%);transform-origin:100% 100%}
+
+/* until the page has read the still under them, the header's tools on a wide screen
+   stand on the yellow */
+@container (min-aspect-ratio:9/10){
+  .stage[data-now=invisible-man] .bar .tools{color:#0e110c}
+}
 
 @container (max-width:759px){
   .bar h1,.switch,.index{font-size:15px}
   .switch,.tools{gap:16px}
   .index{column-gap:16px}
-  .room p,.visit,.day,.services{font-size:15px}
+  .room p,.visit,.services{font-size:15px}
   .nuwo p,.nuwo .visit{font-size:14px}
   .kloser .panel{gap:4px 24px;padding-top:14px}
 }
@@ -121,13 +131,6 @@ html.js .nuwo{z-index:4;clip-path:ellipse(0 0 at 50% 46%);transform-origin:100% 
   /* Martian Mono is wide even at 75%: one size down keeps the header on one row at 390 */
   .stage[data-now=nuwo] .bar :is(h1,.switch){font-size:13px}
   .stage[data-now=nuwo] :is(.switch,.tools){gap:12px}
-  /* the sun rises right behind the first line on phones: the sea darkens under the text, down
-     past the index to the bottom edge, in the sea's own colour for the hour (--sea, set by the slider) */
-  .ummel .sea{grid-template-columns:auto minmax(0,1fr);gap:0 20px;padding:10px var(--pad) 0;inset-inline:0;isolation:isolate}
-  .ummel .sea::before{content:"";position:absolute;inset:0 0 -60px;z-index:-1;background:linear-gradient(rgb(var(--sea) / 0),rgb(var(--sea) / .78) 36px)}
-  .ummel .sea>div{display:contents}
-  .ummel .sea p{grid-column:1/-1;line-height:1.4}
-  .ummel .day{grid-template-columns:auto minmax(0,1fr);gap:12px;align-items:center}
   .nuwo .words{display:block}.nuwo h2{margin-bottom:16px}
   .kloser .panel{grid-template-columns:1fr}
   .index{column-gap:14px}.index .more{display:none}
@@ -141,18 +144,16 @@ html.js .nuwo{z-index:4;clip-path:ellipse(0 0 at 50% 46%);transform-origin:100% 
   .stage[data-now=nuwo] :is(.bar,.switch,.tools){column-gap:6px}
   .stage[data-now=nuwo] .bar{padding-inline:10px}
 }
-@container (min-width:560px) and (max-height:700px){
-  .ummel .sea{grid-template-columns:minmax(0,1.7fr) minmax(0,1fr);padding-top:10px}
-  .ummel .sea p{font-size:15px;line-height:1.4;max-width:62ch}
-}
-
-/* Tall screens get the recordings framed for them. Ummel's sun keeps to the
-   middle and right of the picture there, so the name stands upright along the
-   left edge instead of lying on the horizon. */
+/* Tall screens get the recordings framed for them. The Invisible Man stacks as his
+   page does on a phone: the title and words on the black, then the figure on the
+   yellow below them, its slanted top edge kept in view */
 @container (max-aspect-ratio:9/10){
-  /* left, not inset-inline-start: in vertical-rl that maps to top. The capitals start .037em inside the line box */
-  .ummel h2{left:calc(var(--pad) - .037em);right:auto;bottom:calc(100% - var(--horizon) + 2px);writing-mode:vertical-rl;rotate:180deg;font-size:min(23cqw,calc((var(--horizon) - 92px) / 4.75));line-height:.8;margin:0}
-  .ummel .haze{display:block;position:absolute;inset:0 0 auto;height:120px;background:linear-gradient(rgb(var(--sky) / .9) 0 56px,rgb(var(--sky) / 0));pointer-events:none}
+  .im{display:flex;flex-direction:column}
+  .im .words{position:relative;inset:auto;width:auto;display:block;padding:60px var(--pad) 14px}
+  .im h2{margin-bottom:12px}
+  .im h2 svg{width:auto;max-width:100%;height:min(28cqh,(100cqw - 2 * var(--pad)) / 1.432);max-height:none}
+  .im .media{position:relative;inset:auto;height:auto;flex:1 1 0;min-height:30%;order:1}
+  .im .media img,.im .media video{object-position:50% 0}
   .nuwo .media{height:auto;aspect-ratio:760/800;top:max(56px,9cqh);-webkit-mask:linear-gradient(transparent,#000 12% 88%,transparent);mask:linear-gradient(transparent,#000 12% 88%,transparent)}
   .kloser .media,.kloser .fade{min-height:0;aspect-ratio:1120/896;top:52px}
 }
